@@ -1,0 +1,593 @@
+/* =====================================================================
+   PORTFOLIO DATA FILE  -  the ONLY file you normally need to edit.
+   ---------------------------------------------------------------------
+   Rules of thumb
+   1. Keep the structure. Change only the text between the quotes.
+   2. An empty value ("" or []) simply hides that item on the website.
+   3. Be honest: mark a skill / project only with the status it has
+      really reached. Recruiters check.
+   4. After editing: save, upload this file to GitHub, wait 1-2 minutes,
+      then press Ctrl+F5 on the website.
+   ===================================================================== */
+
+window.SITE = {
+
+  /* ---------------------------------------------------------------
+     0. SITE SETTINGS
+     --------------------------------------------------------------- */
+  config: {
+    siteUrl: "https://ujjwalsahu028.github.io",
+    githubUsername: "ujjwalsahu028",
+    targetDate: "2027-03-31",            // job-readiness target (used for the countdown)
+    targetLabel: "31 March 2027"
+  },
+
+  /* ---------------------------------------------------------------
+     1. PROFILE
+     --------------------------------------------------------------- */
+  profile: {
+    name: "Ujjwal Sahu",
+    initials: "US",
+    currentRole: "Mathematics Teacher",
+    location: "Rajasthan, India",
+
+    headline: "Turning Mathematics into Data-Driven Business Solutions.",
+    headlineAccent: "Data-Driven Business Solutions.",   // this part is highlighted
+    // The three parts (split by "|") rotate in the typing animation.
+    designation: "Mathematics Graduate | Aspiring Data Scientist | Building Practical Data & AI Solutions",
+    intro: "I'm an M.Sc. Mathematics graduate and mathematics teacher moving into data science. I combine mathematical reasoning, analytical problem-solving and hands-on Python to build reproducible projects that start with a business question and end with an evidence-based recommendation.",
+
+    availability: "Job-ready target: 31 March 2027",
+    relocation: "Open to relocation · Singapore preferred",
+
+    targetRoles: {
+      primary: ["Data Scientist", "Junior Data Scientist", "Data Analyst", "Product Data Analyst", "Business Intelligence Analyst"],
+      alsoOpenTo: ["Python Developer", "Machine Learning Engineer", "AI Engineer", "Generative AI Engineer"]
+    },
+
+    /* Leave a link as "" until it really exists. Buttons for empty links stay hidden. */
+    links: {
+      github:   "https://github.com/ujjwalsahu028",
+      linkedin: "https://www.linkedin.com/in/ujjwal-sahu-14a938363/",
+      email:    "",        // e.g. "yourname@gmail.com"  (shown publicly on the site!)
+      resume:   "",        // put resume.pdf inside assets/resume/ then write "assets/resume/resume.pdf"
+      youtube:  "",        // your channel URL
+      tableau:  ""         // your Tableau Public profile URL
+    }
+  },
+
+  /* ---------------------------------------------------------------
+     2. ABOUT
+     --------------------------------------------------------------- */
+  about: {
+    paragraphs: [
+      "I completed my M.Sc. in Mathematics in 2024, after a B.Sc. in Mathematics, and I currently teach mathematics. Teaching trained me to break complex ideas into clear steps, which is exactly how I approach a data problem.",
+      "I also run a YouTube channel with about 17,000 subscribers. It gave me first-hand experience of audience behaviour, content strategy and analytics, and it is the idea behind my flagship project, CreatorIQ AI.",
+      "I am early in my technical journey and I build in public. Every project on this site states clearly what is implemented and what is still planned."
+    ],
+    strengths: [
+      { title: "Quantitative reasoning", text: "Formal training in linear algebra, calculus and probability." },
+      { title: "Clear communication", text: "Years of explaining technical ideas to learners at different levels." },
+      { title: "Structured problem-solving", text: "Frame the question first, then choose data, method and metric." },
+      { title: "Audience & content analytics", text: "Hands-on experience as a creator with a 17K-subscriber channel." }
+    ]
+  },
+
+  /* ---------------------------------------------------------------
+     3. SKILLS
+     Status order (lowest to highest):
+       planned   -> on my roadmap, not started
+       learning  -> actively studying
+       practiced -> used in exercises or code I wrote
+       project   -> applied in a finished portfolio project
+       interview -> can explain and use it confidently in an interview
+     Optional: add  evidence: "where I used it"  to any skill.
+     --------------------------------------------------------------- */
+  skillStatuses: [
+    { id: "planned",   label: "Planned",         desc: "On my roadmap" },
+    { id: "learning",  label: "Learning",        desc: "Actively studying" },
+    { id: "practiced", label: "Practiced",       desc: "Used in exercises or code" },
+    { id: "project",   label: "Project Applied", desc: "Used in a finished project" },
+    { id: "interview", label: "Interview Ready", desc: "Can explain and apply confidently" }
+  ],
+
+  skills: [
+    { category: "Programming", items: [
+      { name: "Python", status: "practiced", evidence: "Gold Alert Bot" },
+      { name: "SQL", status: "learning" },
+      { name: "Object-Oriented Programming", status: "planned" },
+      { name: "Data Structures", status: "planned" },
+      { name: "Exception Handling", status: "planned" },
+      { name: "APIs", status: "practiced", evidence: "Gold Alert Bot (Yahoo Finance, Telegram)" },
+      { name: "File Handling", status: "planned" },
+      { name: "JSON", status: "practiced", evidence: "Gold Alert Bot (news feed)" },
+      { name: "Web Scraping", status: "planned" }
+    ]},
+    { category: "Data Analysis", items: [
+      { name: "NumPy", status: "learning" },
+      { name: "Pandas", status: "practiced", evidence: "Gold Alert Bot" },
+      { name: "Exploratory Data Analysis", status: "planned" },
+      { name: "Data Cleaning", status: "planned" },
+      { name: "Feature Engineering", status: "planned" },
+      { name: "Excel", status: "planned" }
+    ]},
+    { category: "Statistics & Mathematics", items: [
+      { name: "Probability", status: "practiced", evidence: "M.Sc. Mathematics" },
+      { name: "Descriptive Statistics", status: "planned" },
+      { name: "Inferential Statistics", status: "planned" },
+      { name: "Hypothesis Testing", status: "planned" },
+      { name: "A/B Testing", status: "planned" },
+      { name: "Regression Analysis", status: "planned" },
+      { name: "Linear Algebra", status: "practiced", evidence: "M.Sc. Mathematics" },
+      { name: "Calculus", status: "practiced", evidence: "M.Sc. Mathematics" },
+      { name: "Statistical Modeling", status: "planned" },
+      { name: "Experiment Design", status: "planned" }
+    ]},
+    { category: "Data Visualization", items: [
+      { name: "Matplotlib", status: "planned" },
+      { name: "Seaborn", status: "planned" },
+      { name: "Plotly", status: "planned" },
+      { name: "Power BI", status: "planned" },
+      { name: "Tableau", status: "learning" }
+    ]},
+    { category: "Machine Learning", items: [
+      { name: "Linear Regression", status: "planned" },
+      { name: "Logistic Regression", status: "planned" },
+      { name: "Decision Trees", status: "planned" },
+      { name: "Random Forest", status: "planned" },
+      { name: "XGBoost", status: "planned" },
+      { name: "LightGBM", status: "planned" },
+      { name: "Clustering", status: "planned" },
+      { name: "Classification", status: "planned" },
+      { name: "Regression", status: "planned" },
+      { name: "Cross-validation", status: "planned" },
+      { name: "Hyperparameter Tuning", status: "planned" },
+      { name: "Model Evaluation", status: "planned" },
+      { name: "Time Series Forecasting", status: "planned" }
+    ]},
+    { category: "Deep Learning & AI", items: [
+      { name: "Neural Networks", status: "planned" },
+      { name: "PyTorch", status: "planned" },
+      { name: "TensorFlow", status: "planned" },
+      { name: "Natural Language Processing", status: "planned" },
+      { name: "Transformers", status: "planned" },
+      { name: "Large Language Models", status: "planned" },
+      { name: "Generative AI", status: "planned" },
+      { name: "RAG", status: "planned" },
+      { name: "Embeddings", status: "planned" },
+      { name: "Vector Databases", status: "planned" },
+      { name: "Agentic AI", status: "planned" }
+    ]},
+    { category: "Data Engineering & MLOps", items: [
+      { name: "PostgreSQL", status: "planned" },
+      { name: "ETL and ELT", status: "planned" },
+      { name: "Apache Spark", status: "planned" },
+      { name: "Git and GitHub", status: "practiced", evidence: "Public repositories" },
+      { name: "FastAPI", status: "planned" },
+      { name: "Docker", status: "planned" },
+      { name: "AWS", status: "planned" },
+      { name: "MLflow", status: "planned" },
+      { name: "CI/CD", status: "planned" },
+      { name: "Model Monitoring", status: "planned" },
+      { name: "Data Drift Detection", status: "planned" }
+    ]}
+  ],
+
+  /* ---------------------------------------------------------------
+     4. PROJECTS
+     status:  "completed" | "in-development" | "planned"
+     implemented: ONLY things that really work today.
+     proposed:    things you plan to build.
+     Any detail field left as "" or [] is simply listed as "coming as the
+     project progresses" on the project page.
+     Detail fields: executiveSummary, businessProblem, stakeholders[],
+       objectives[], successMetrics[], dataset, cleaning, eda,
+       featureEngineering, architecture[{label}], techStack[],
+       modelSelection, baseline, evaluation[], results, businessImpact,
+       limitations[], futureImprovements[]
+     workflow: stage -> "done" | "progress" | "todo"  (default "todo")
+     --------------------------------------------------------------- */
+  workflowStages: ["Problem Definition", "Data Collection", "Data Cleaning", "Analysis", "Statistics", "Modeling", "Evaluation", "Business Decision", "Deployment", "Monitoring"],
+
+  projects: [
+
+    /* ---------- Completed ---------- */
+    {
+      id: "gold-alert-bot",
+      number: "",
+      title: "Gold Alert Bot (XAUUSD)",
+      category: "Market Analytics & Automation",
+      status: "completed",
+      version: "",
+      summary: "A Python bot that analyses gold (XAUUSD) across seven timeframes and sends a structured brief to Telegram and WhatsApp.",
+      showWorkflow: false,
+      tools: ["Python", "pandas", "yfinance", "requests", "Telegram API"],
+      domains: "Financial markets · automation",
+      relevantTo: "",
+      implemented: [
+        "Price data for gold, the dollar index, FX pairs, index futures, crude oil and Bitcoin from Yahoo Finance (yfinance)",
+        "Multi-timeframe analysis (5-minute to monthly) with EMA 21/50, RSI, MACD, Stochastic RSI, ATR and Bollinger Bands",
+        "Market-structure check, basic order-block detection and classic floor pivots",
+        "Dollar-index (DXY) correlation check and trading-session awareness (Asia, London, New York)",
+        "Weighted rule-based score (BUY / SELL / WAIT) with ATR-based stop-loss and targets",
+        "Weekly economic-calendar filter for high- and medium-impact USD news",
+        "Alerts to Telegram (Bot API) and WhatsApp (CallMeBot) in three modes: full, session and news",
+        "Credentials kept in environment variables, never in the code"
+      ],
+      proposed: [
+        "Backtest the signal rules and report hit-rate and precision honestly",
+        "Store signal history in a SQL database",
+        "Add a small analytics dashboard for past signals"
+      ],
+      executiveSummary: "A working Python bot that gathers market data, applies a transparent set of technical rules and delivers a readable brief to my phone. It covers data collection, analysis, rule-based decision logic and automated delivery in Python.",
+      businessProblem: "Checking several charts, the dollar index and economic news by hand is slow and inconsistent. One automatic brief that combines them saves time and applies the same rules every time.",
+      stakeholders: ["Individual traders and market followers", "Anyone who needs a repeatable market briefing"],
+      objectives: ["Combine many indicators into one clear, rule-based view", "Deliver the result automatically to a messaging app", "Keep secrets out of the source code"],
+      successMetrics: [],
+      dataset: "Public market data from Yahoo Finance (via yfinance) and a weekly economic-calendar JSON feed. No private or synthetic data.",
+      cleaning: "",
+      eda: "",
+      featureEngineering: "Indicators (EMA, RSI, MACD, Stochastic RSI, ATR, Bollinger Bands), pivot levels, session flags and a DXY-move feature are computed per timeframe with pandas.",
+      architecture: [
+        { label: "Yahoo Finance + news feed" }, { label: "pandas processing" }, { label: "Indicators & rule-based score" },
+        { label: "Brief builder" }, { label: "Telegram / WhatsApp" }
+      ],
+      techStack: ["Python", "pandas", "yfinance", "requests", "ephem", "Telegram Bot API", "CallMeBot"],
+      modelSelection: "Rule-based scoring (six weighted factors) was chosen for transparency while I learn. It is not a machine-learning model.",
+      baseline: "",
+      evaluation: [],
+      results: "A working bot that produces a structured brief on demand. No trading-performance results are claimed.",
+      businessImpact: "",
+      limitations: [
+        "Signals are rule-based and have not been backtested, so no accuracy or profitability is claimed",
+        "Depends on Yahoo Finance data availability and quality",
+        "Needs an external scheduler to run it hourly",
+        "Learning project only. Not financial advice."
+      ],
+      futureImprovements: ["Backtesting framework with proper metrics", "SQL storage of signals and outcomes", "Dashboard of historical signals"],
+      workflow: {},
+      image: "",
+      links: { github: "https://github.com/ujjwalsahu028/gold-alert-bot1", live: "", docs: "" }
+    },
+
+    /* ---------- Project 01 ---------- */
+    {
+      id: "creatoriq-ai",
+      number: "01",
+      title: "CreatorIQ AI",
+      category: "Flagship Data Science & AI Project",
+      status: "in-development",
+      version: "v0.1",
+      summary: "An analytics and AI assistant that helps content creators understand their audience, forecast growth and improve content strategy.",
+      showWorkflow: true,
+      tools: ["Python", "SQL", "Pandas", "NumPy", "Machine Learning", "Time Series", "NLP", "Power BI", "FastAPI", "Streamlit", "Generative AI"],
+      domains: "Creator economy · social media · digital marketing · content platforms",
+      relevantTo: "",
+      implemented: ["Basic Python console welcome interface (v0.1)"],
+      proposed: [
+        "Creator profile management", "YouTube Data API integration", "YouTube Analytics integration where authorized",
+        "Video performance analysis", "Audience insights", "Engagement analytics", "Revenue analysis",
+        "Subscriber growth forecasting", "Content recommendation system", "Comment sentiment analysis",
+        "Automated data pipeline", "AI-powered creator assistant", "Interactive analytics dashboard"
+      ],
+      executiveSummary: "CreatorIQ AI will turn a creator's channel data into decisions: which videos work, who the audience is, how fast the channel may grow and what to publish next. Version 0.1 only contains a console welcome screen. Everything else on this page is the plan.",
+      businessProblem: "Content creators struggle to understand audience behaviour, predict growth, optimize content strategy and improve revenue.",
+      stakeholders: ["Independent content creators", "Social-media and content strategists", "Digital-marketing teams that work with creators"],
+      objectives: ["Understand which videos and topics drive engagement and growth", "Forecast subscriber and view growth", "Recommend content-strategy changes backed by data", "Analyse revenue drivers where authorized data is available"],
+      successMetrics: ["Forecast error (MAE / MAPE) compared with a naive baseline", "Sentiment-classification quality on a hand-labelled sample", "Recommendations checked against later video performance"],
+      dataset: "My own YouTube channel, authorized analytics exports, public API data and, where necessary, transparently labeled synthetic datasets.",
+      cleaning: "", eda: "", featureEngineering: "",
+      architecture: [
+        { label: "YouTube Data API / exports" }, { label: "Python ingestion" }, { label: "SQL storage" },
+        { label: "Cleaning & features (Pandas)" }, { label: "Forecasting & NLP models" }, { label: "Dashboard (Power BI / Streamlit)" }, { label: "AI creator assistant" }
+      ],
+      techStack: ["Python", "SQL", "Pandas", "NumPy", "Machine Learning", "Time Series", "NLP", "Power BI", "FastAPI", "Streamlit", "Generative AI"],
+      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
+      workflow: { "Problem Definition": "progress" },
+      image: "",
+      links: { github: "", live: "", docs: "" }     // add the repo link once it exists
+    },
+
+    /* ---------- Project 02 ---------- */
+    {
+      id: "retailmind-ai",
+      number: "02",
+      title: "RetailMind AI",
+      category: "Retail & E-commerce Analytics",
+      status: "planned",
+      version: "",
+      summary: "Sales, customer and demand analytics for a retail business: from dashboards and RFM segments to demand forecasts and A/B tests.",
+      showWorkflow: true,
+      tools: ["Python", "SQL", "Pandas", "Excel", "Power BI", "Tableau", "Statistics", "Machine Learning"],
+      domains: "Retail · e-commerce",
+      relevantTo: "Shopee, Amazon, Lazada, Alibaba",
+      implemented: [],
+      proposed: ["Sales analysis", "Revenue and profit dashboards", "Customer segmentation", "RFM analysis", "Product performance analysis", "Market basket analysis", "A/B testing", "Demand forecasting", "Business recommendations"],
+      executiveSummary: "RetailMind AI is a planned analytics project that answers the questions a retail team asks every week: what is selling, to whom, how profitable it is and what demand will look like next.",
+      businessProblem: "Retail businesses need to understand sales performance, customer behaviour, profitability and product demand.",
+      stakeholders: ["Merchandising and category managers", "Marketing and CRM teams", "Operations and finance teams"],
+      objectives: ["Identify top and underperforming products, regions and segments", "Segment customers with RFM to target campaigns", "Find products that are bought together", "Forecast demand to support stocking decisions", "Test changes with proper A/B tests"],
+      successMetrics: ["Revenue, profit and margin by segment", "Repeat-purchase rate by RFM segment", "Forecast error versus a naive seasonal baseline", "Statistical significance and effect size in A/B tests"],
+      dataset: "To be selected from public retail / e-commerce datasets. Any synthetic data will be clearly labeled.",
+      cleaning: "", eda: "", featureEngineering: "",
+      architecture: [{ label: "Raw sales data" }, { label: "Cleaning & modelling (SQL / Pandas)" }, { label: "Analysis: RFM, basket, A/B" }, { label: "Demand forecasting" }, { label: "Dashboards (Power BI / Tableau)" }, { label: "Recommendations" }],
+      techStack: ["Python", "SQL", "Pandas", "Excel", "Power BI", "Tableau", "Statistics", "Machine Learning"],
+      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
+      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+    },
+
+    /* ---------- Project 03 ---------- */
+    {
+      id: "retentioniq-ai",
+      number: "03",
+      title: "RetentionIQ AI",
+      category: "Customer Churn Prediction",
+      status: "planned",
+      version: "",
+      summary: "Predict which customers are likely to leave, explain why, and recommend retention actions with a cost-benefit view.",
+      showWorkflow: true,
+      tools: ["Python", "SQL", "Scikit-learn", "XGBoost", "SHAP", "MLflow", "Streamlit"],
+      domains: "Subscription businesses · telecom · streaming",
+      relevantTo: "Grab, Netflix, Spotify, telecom and subscription businesses",
+      implemented: [],
+      proposed: ["Customer behaviour analysis", "Churn prediction", "Customer segmentation", "Feature engineering", "Classification models", "Model explainability", "Customer lifetime value analysis", "Retention campaign recommendations", "Cost-benefit analysis", "Experiment tracking"],
+      executiveSummary: "RetentionIQ AI is a planned end-to-end churn project: from understanding customer behaviour to a model, an explanation of its drivers and a campaign recommendation judged by cost and benefit.",
+      businessProblem: "Companies lose revenue when customers stop using their products or services.",
+      stakeholders: ["Customer-success and retention teams", "Product managers", "Marketing and CRM teams"],
+      objectives: ["Predict which customers are likely to churn", "Explain the drivers behind churn", "Prioritise retention actions with cost-benefit analysis", "Estimate customer lifetime value"],
+      successMetrics: ["PR-AUC and recall at top-k compared with a baseline", "Calibration of predicted probabilities", "Net benefit of a retention campaign versus its cost", "Stability across customer segments"],
+      dataset: "To be selected from public telecom / subscription churn datasets.",
+      cleaning: "", eda: "", featureEngineering: "",
+      architecture: [{ label: "Customer data" }, { label: "Feature engineering" }, { label: "Model training (Scikit-learn / XGBoost)" }, { label: "Experiment tracking (MLflow)" }, { label: "Explainability (SHAP)" }, { label: "Streamlit app" }],
+      techStack: ["Python", "SQL", "Scikit-learn", "XGBoost", "SHAP", "MLflow", "Streamlit"],
+      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
+      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+    },
+
+    /* ---------- Project 04 ---------- */
+    {
+      id: "supplychain-ai",
+      number: "04",
+      title: "SupplyChain AI",
+      category: "Logistics, Delivery Analytics & ML Deployment",
+      status: "planned",
+      version: "",
+      summary: "Predict delivery time and late-delivery risk, then serve the model through an API with monitoring.",
+      showWorkflow: true,
+      tools: ["Python", "SQL", "PostgreSQL", "Pandas", "Machine Learning", "FastAPI", "Docker", "MLflow", "AWS"],
+      domains: "Logistics · delivery · operations",
+      relevantTo: "Grab, Gojek, Uber, DHL and logistics companies",
+      implemented: [],
+      proposed: ["Delivery time prediction", "Late delivery risk analysis", "Demand forecasting", "Operational analytics", "Data ingestion pipelines", "ETL workflows", "Interactive dashboards", "Prediction API", "Docker deployment", "Model monitoring", "Operational recommendations"],
+      executiveSummary: "SupplyChain AI is a planned project that goes from raw delivery data to a deployed prediction service: data pipeline, model, API, container and monitoring.",
+      businessProblem: "Delivery delays increase operational costs and reduce customer satisfaction.",
+      stakeholders: ["Operations and logistics managers", "Dispatch and driver-allocation teams", "Customer-experience teams"],
+      objectives: ["Predict delivery time and late-delivery risk", "Find the operational drivers of delay", "Serve predictions through an API", "Monitor model health over time"],
+      successMetrics: ["MAE / RMSE of delivery time versus a baseline", "Precision and recall for late-delivery risk", "API response time", "Drift and performance-monitoring signals"],
+      dataset: "To be selected from public logistics / delivery datasets. Any synthetic data will be clearly labeled.",
+      cleaning: "", eda: "", featureEngineering: "",
+      architecture: [{ label: "Source data" }, { label: "ETL (Python / SQL)" }, { label: "PostgreSQL" }, { label: "Training & tracking (MLflow)" }, { label: "FastAPI service in Docker" }, { label: "Monitoring & dashboard" }],
+      techStack: ["Python", "SQL", "PostgreSQL", "Pandas", "Machine Learning", "FastAPI", "Docker", "MLflow", "AWS (where appropriate)"],
+      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
+      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+    },
+
+    /* ---------- Project 05 ---------- */
+    {
+      id: "finguard-ai",
+      number: "05",
+      title: "FinGuard AI",
+      category: "Financial Fraud Detection & Risk Analytics",
+      status: "planned",
+      version: "",
+      summary: "Detect fraudulent transactions with imbalanced-data techniques while measuring the cost of blocking legitimate customers.",
+      showWorkflow: true,
+      tools: ["Python", "SQL", "Statistics", "Scikit-learn", "XGBoost", "SHAP", "MLflow"],
+      domains: "Banking · payments · risk",
+      relevantTo: "DBS Bank, JPMorgan Chase, PayPal, Stripe",
+      implemented: [],
+      proposed: ["Transaction analysis", "Fraud detection", "Anomaly detection", "Imbalanced classification", "Risk scoring", "Precision and recall optimization", "PR-AUC evaluation", "False-positive cost analysis", "Model explainability", "Data drift monitoring", "Fraud analytics dashboard"],
+      executiveSummary: "FinGuard AI is a planned fraud-detection project focused on the trade-off that matters in practice: catching fraud without needlessly restricting legitimate customers.",
+      businessProblem: "Financial institutions need to identify fraudulent transactions while minimizing unnecessary restrictions on legitimate customers.",
+      stakeholders: ["Fraud and risk analysts", "Payments product teams", "Customer-experience teams (impact of false positives)"],
+      objectives: ["Detect fraud while keeping false positives low", "Quantify the cost of false positives versus missed fraud", "Explain individual risk scores", "Detect data drift in transaction patterns"],
+      successMetrics: ["PR-AUC as the primary metric (heavily imbalanced classes)", "Precision and recall at chosen thresholds", "Expected cost of false positives and false negatives", "Drift indicators over time"],
+      dataset: "To be selected from public, anonymised transaction datasets. No real customer data.",
+      cleaning: "", eda: "", featureEngineering: "",
+      architecture: [{ label: "Transaction data" }, { label: "Feature engineering" }, { label: "Imbalanced classification / anomaly detection" }, { label: "Threshold & cost analysis" }, { label: "Explainability (SHAP)" }, { label: "Tracking (MLflow) & drift monitoring" }, { label: "Fraud dashboard" }],
+      techStack: ["Python", "SQL", "Statistics", "Scikit-learn", "XGBoost", "SHAP", "MLflow"],
+      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
+      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+    },
+
+    /* ---------- Project 06 ---------- */
+    {
+      id: "businesscopilot-ai",
+      number: "06",
+      title: "BusinessCopilot AI",
+      category: "Generative AI, RAG & Agentic AI",
+      status: "planned",
+      version: "",
+      summary: "A document-grounded assistant that answers business questions with source citations and measures its own answer quality.",
+      showWorkflow: true,
+      tools: ["Python", "FastAPI", "Ollama", "Hugging Face", "FAISS / Chroma", "Embeddings", "LLMs", "Streamlit"],
+      domains: "Enterprise knowledge · generative AI",
+      relevantTo: "Microsoft, SAP, Accenture, enterprise technology companies",
+      implemented: [],
+      proposed: ["Document ingestion", "Document processing", "Semantic search", "Retrieval-Augmented Generation", "Source citations", "Business question answering", "Data analysis assistant", "Controlled AI agent workflows", "Hallucination evaluation", "Response quality evaluation", "Latency and cost monitoring"],
+      executiveSummary: "BusinessCopilot AI is a planned retrieval-augmented assistant. Its focus is trustworthy answers: every answer cites its sources and the system is evaluated for hallucination, quality, latency and cost.",
+      businessProblem: "Businesses spend significant time searching internal documents and interpreting information.",
+      stakeholders: ["Employees who search internal knowledge", "Analysts and managers who need quick answers", "Teams that evaluate AI quality and cost"],
+      objectives: ["Answer business questions grounded in source documents, with citations", "Support simple data-analysis questions", "Evaluate hallucination and answer quality", "Track latency and cost"],
+      successMetrics: ["Retrieval quality (hit rate / recall@k)", "Faithfulness to sources and hallucination rate on a test set", "Answer quality against a written rubric", "Latency and cost per query"],
+      dataset: "Public or self-written documents only. No confidential company data.",
+      cleaning: "", eda: "", featureEngineering: "",
+      architecture: [{ label: "Documents" }, { label: "Processing & chunking" }, { label: "Embeddings" }, { label: "Vector store (FAISS / Chroma)" }, { label: "Retriever + LLM (Ollama / Hugging Face)" }, { label: "Agent workflow & citations" }, { label: "Streamlit UI & evaluation" }],
+      techStack: ["Python", "FastAPI", "Ollama", "Hugging Face", "FAISS or Chroma", "Embeddings", "LLMs", "Streamlit"],
+      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
+      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+    }
+
+    /* ---------- HOW TO ADD A NEW PROJECT ----------
+       Copy one block above, paste it before the closing bracket of the
+       projects list (add a comma after the previous block), change the
+       id (lowercase, no spaces) and the texts.
+    -------------------------------------------------- */
+  ],
+
+  /* ---------------------------------------------------------------
+     5. BUSINESS CASE STUDIES
+     These are HYPOTHETICAL, company-inspired frameworks, not real
+     assignments. Set hypothetical:false only for a real analysis you
+     actually completed.
+     --------------------------------------------------------------- */
+  caseStudies: [
+    {
+      id: "food-delivery-delays",
+      title: "Food delivery delays",
+      hypothetical: true,
+      context: "A food-delivery platform notices that more orders arrive later than the promised time, which raises refunds and cancellations.",
+      problem: "Which orders are late, why are they late and where should operations intervene first?",
+      questions: ["When and where do delays concentrate (hour, day, zone)?", "How much delay comes from restaurant preparation, rider pickup wait and travel?", "Which restaurants or zones are outliers?", "Does rider supply at peak hours explain the delay?", "What does a late order cost in refunds and lost repeat orders?"],
+      data: ["Order timestamps (placed, accepted, prepared, picked up, delivered)", "Promised ETA", "Restaurant and zone identifiers", "Rider availability", "Distance and weather", "Refund and cancellation records"],
+      approach: "Define lateness against the promised ETA, split delivery time into stages, run EDA by time, zone and restaurant, set a simple baseline (median time per zone), then test a gradient-boosted model for late-risk and ETA error.",
+      metrics: ["On-time rate", "Mean and 90th-percentile delay", "Preparation time and pickup wait", "Refunds per 1,000 orders", "MAE of predicted ETA"],
+      solution: "A late-risk flag and corrected ETA at order time, so operations can re-assign riders early and the app can show a realistic ETA.",
+      recommendations: ["Pad ETAs for consistently slow restaurants", "Add rider incentives in zones and hours with supply gaps", "Monitor the 90th-percentile delay, not only the average"]
+    },
+    {
+      id: "customer-churn",
+      title: "Customer churn",
+      hypothetical: true,
+      context: "A subscription service sees monthly cancellations rise and wants to act before customers leave.",
+      problem: "Which customers are likely to churn, what drives it and which retention offers are worth their cost?",
+      questions: ["How is churn defined and over which time window?", "Which behaviours change before a customer leaves?", "Which segments churn most?", "What is the lifetime value of the customers at risk?", "Which offer has a positive net benefit?"],
+      data: ["Subscription start and end dates", "Usage and engagement logs", "Support tickets", "Plan and pricing history", "Past retention-campaign results"],
+      approach: "Define churn precisely, build behaviour features, compare a logistic-regression baseline with tree-based models using PR-AUC and recall at top-k, explain drivers with SHAP and size the campaign with a cost-benefit model.",
+      metrics: ["Monthly churn rate", "PR-AUC and recall at top-k", "Customer lifetime value", "Campaign cost, uplift and net benefit"],
+      solution: "A ranked list of at-risk customers with reasons, plus a rule for who should receive which retention offer.",
+      recommendations: ["Target only customers whose expected benefit exceeds the offer cost", "Run the campaign as a controlled experiment to measure true uplift", "Re-train the model regularly and watch for drift"]
+    },
+    {
+      id: "checkout-ab-test",
+      title: "A/B test of a checkout redesign",
+      hypothetical: true,
+      context: "An e-commerce team wants to know whether a redesigned checkout page increases completed purchases.",
+      problem: "Does the new design raise conversion without hurting other outcomes, and is the evidence strong enough to ship?",
+      questions: ["What is the primary metric and the minimum effect worth detecting?", "How many users are needed for adequate power?", "Which guardrail metrics must not get worse?", "Is the randomisation clean?", "Does the effect differ by device or customer type?"],
+      data: ["Randomised user assignment", "Visit, checkout-start and purchase events", "Order value and refunds", "Device and segment attributes"],
+      approach: "Pre-register the hypothesis and metrics, calculate the sample size, check for sample-ratio mismatch, test the difference in proportions with a confidence interval, then examine guardrails and segments carefully without p-hacking.",
+      metrics: ["Conversion rate (primary)", "Average order value", "Refund and error rate (guardrails)", "Confidence interval and effect size"],
+      solution: "A ship / do-not-ship recommendation based on effect size, uncertainty and guardrails.",
+      recommendations: ["Run the test for full weekly cycles", "Do not stop early when the result first looks significant", "Report the interval, not only the p-value"]
+    }
+  ],
+  plannedCaseStudies: ["Dynamic pricing", "E-commerce sales decline", "Demand forecasting", "Payment fraud detection", "Customer lifetime value", "Product recommendation", "Marketing campaign effectiveness", "Audience growth prediction", "Driver allocation"],
+
+  /* ---------------------------------------------------------------
+     6. PROFESSIONAL EXPERIENCE
+     Leave organisation / dates "" until you want them shown.
+     --------------------------------------------------------------- */
+  experience: [
+    {
+      role: "Mathematics Teacher",
+      organisation: "",          // add your school / institute name if you wish
+      dates: "",                 // e.g. "2024 - Present"
+      location: "Rajasthan, India",
+      summary: "Teaching mathematics and turning abstract concepts into clear, step-by-step explanations.",
+      highlights: [
+        "Analytical thinking and quantitative reasoning",
+        "Complex problem-solving and structured decision-making",
+        "Explaining technical concepts clearly to different audiences",
+        "Tracking learner performance to adjust teaching",
+        "Planning and organising lessons and assessments"
+      ],
+      link: ""
+    },
+    {
+      role: "YouTube Content Creator",
+      organisation: "Own channel",
+      dates: "",
+      location: "",
+      summary: "Running a channel with about 17,000 subscribers.",
+      highlights: [
+        "Audience understanding and content strategy",
+        "Digital analytics and engagement analysis",
+        "Data-driven experimentation with topics and formats"
+      ],
+      link: ""                   // channel URL (also set profile.links.youtube)
+    }
+  ],
+
+  /* ---------------------------------------------------------------
+     7. EDUCATION   (leave institution "" until you want it shown)
+     --------------------------------------------------------------- */
+  education: [
+    { degree: "M.Sc. Mathematics", institution: "", year: "Completed 2024", note: "" },
+    { degree: "B.Sc. Mathematics", institution: "", year: "", note: "" }
+  ],
+
+  /* ---------------------------------------------------------------
+     8. CERTIFICATIONS  (only COMPLETED ones with a real credential link)
+     Sample (copy, remove the comment marks and fill in):
+       { name: "HackerRank Python (Basic)", issuer: "HackerRank", date: "Jan 2027", credentialUrl: "https://..." }
+     --------------------------------------------------------------- */
+  certifications: [],
+  plannedCertifications: ["HackerRank skill certifications"],
+
+  /* ---------------------------------------------------------------
+     9. VIRTUAL JOB SIMULATIONS (Forage etc.)
+     status: "planned" | "completed"  - completed ones need credentialUrl.
+     These are self-paced learning programmes, NOT employment or internships.
+     --------------------------------------------------------------- */
+  simulations: [
+    { name: "Data Visualization", provider: "Tata (via Forage)", status: "planned", credentialUrl: "" },
+    { name: "Data Analytics", provider: "Deloitte (via Forage)", status: "planned", credentialUrl: "" },
+    { name: "Data Science", provider: "Commonwealth Bank (via Forage)", status: "planned", credentialUrl: "" },
+    { name: "Data Science", provider: "British Airways (via Forage)", status: "planned", credentialUrl: "" },
+    { name: "Data Science", provider: "BCG X (via Forage)", status: "planned", credentialUrl: "" }
+  ],
+
+  /* ---------------------------------------------------------------
+     10. LEARNING JOURNEY - Mission Singapore 2027
+     The page works out Now / Upcoming / Elapsed from today's date.
+     To force a label, add  state: "done" | "now" | "next"
+     --------------------------------------------------------------- */
+  journey: [
+    { period: "December 2026", start: "2026-12-01", end: "2026-12-31", title: "Foundations", topics: ["Python fundamentals", "SQL", "Git and GitHub"] },
+    { period: "January 2027",  start: "2027-01-01", end: "2027-01-31", title: "Analysis & statistics", topics: ["Pandas and NumPy", "Data visualization", "Statistics and probability", "A/B testing", "Business analytics"] },
+    { period: "February 2027", start: "2027-02-01", end: "2027-02-28", title: "Machine learning", topics: ["Machine learning", "Feature engineering", "Model evaluation", "Forecasting"] },
+    { period: "March 2027",    start: "2027-03-01", end: "2027-03-31", title: "Build & prepare", topics: ["Portfolio development", "Deployment and MLOps fundamentals", "Generative AI and RAG", "Interview preparation"] },
+    { period: "April 2027",    start: "2027-04-01", end: "2027-04-30", title: "Refine & apply", topics: ["Portfolio refinement", "Networking", "Mock interviews", "Intensive job applications"] },
+    { period: "May 2027",      start: "2027-05-01", end: "2027-05-31", title: "Target placement", topics: ["Target job placement"] }
+  ],
+  journeyNote: "These are planned milestones, not guaranteed achievements.",
+  resources: [
+    "Angela Yu's 100 Days of Code: Python Bootcamp",
+    "Ace the Data Science Interview (Kevin Huo and Nick Singh)",
+    "PySolanki's Data Science roadmaps",
+    "Free technical documentation",
+    "Practical coding platforms",
+    "Real-world datasets"
+  ],
+
+  /* ---------------------------------------------------------------
+     LEARNING JOURNAL  - add one block per day or week (newest anywhere,
+     the page sorts by date). Every field except date is optional.
+     Sample (copy it OUTSIDE this comment, then edit):
+
+     {
+       date: "2026-12-07",
+       title: "Week 1: Python basics",
+       concepts: "Variables, loops, functions",
+       exercises: "30 practice problems on lists and dictionaries",
+       businessApplication: "Cleaning a small sales list with a loop",
+       project: "CreatorIQ AI: added a menu to the console app",
+       assessment: "Quiz 8/10",
+       github: "https://github.com/ujjwalsahu028/...",
+       linkedin: "https://www.linkedin.com/posts/..."
+     },
+     --------------------------------------------------------------- */
+  journal: [
+  ]
+};
