@@ -373,32 +373,156 @@ window.SITE = {
     },
 
     /* ---------- Project 05 ---------- */
-    {
-      id: "finguard-ai",
-      number: "05",
-      title: "FinGuard AI",
-      category: "Financial Fraud Detection & Risk Analytics",
-      status: "planned",
-      version: "",
-      summary: "Detect fraudulent transactions with imbalanced-data techniques while measuring the cost of blocking legitimate customers.",
-      showWorkflow: true,
-      tools: ["Python", "SQL", "Statistics", "Scikit-learn", "XGBoost", "SHAP", "MLflow"],
-      domains: "Banking · payments · risk",
-      relevantTo: "DBS Bank, JPMorgan Chase, PayPal, Stripe",
-      implemented: [],
-      proposed: ["Transaction analysis", "Fraud detection", "Anomaly detection", "Imbalanced classification", "Risk scoring", "Precision and recall optimization", "PR-AUC evaluation", "False-positive cost analysis", "Model explainability", "Data drift monitoring", "Fraud analytics dashboard"],
-      executiveSummary: "FinGuard AI is a planned fraud-detection project focused on the trade-off that matters in practice: catching fraud without needlessly restricting legitimate customers.",
-      businessProblem: "Financial institutions need to identify fraudulent transactions while minimizing unnecessary restrictions on legitimate customers.",
-      stakeholders: ["Fraud and risk analysts", "Payments product teams", "Customer-experience teams (impact of false positives)"],
-      objectives: ["Detect fraud while keeping false positives low", "Quantify the cost of false positives versus missed fraud", "Explain individual risk scores", "Detect data drift in transaction patterns"],
-      successMetrics: ["PR-AUC as the primary metric (heavily imbalanced classes)", "Precision and recall at chosen thresholds", "Expected cost of false positives and false negatives", "Drift indicators over time"],
-      dataset: "To be selected from public, anonymised transaction datasets. No real customer data.",
-      cleaning: "", eda: "", featureEngineering: "",
-      architecture: [{ label: "Transaction data" }, { label: "Feature engineering" }, { label: "Imbalanced classification / anomaly detection" }, { label: "Threshold & cost analysis" }, { label: "Explainability (SHAP)" }, { label: "Tracking (MLflow) & drift monitoring" }, { label: "Fraud dashboard" }],
-      techStack: ["Python", "SQL", "Statistics", "Scikit-learn", "XGBoost", "SHAP", "MLflow"],
-      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
-      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
-    },
+    
+{
+  id: "finguard-ai",
+  number: "05",
+  title: "FinGuard AI",
+  category: "Financial Analytics & Fraud Detection",
+  status: "completed",
+  version: "v1.0",
+  summary: "An end-to-end financial analytics application featuring payment KPIs, SQL analysis, statistical testing, simulated A/B experiments, and a prototype fraud detection workflow using synthetic data.",
+  showWorkflow: true,
+
+  tools: [
+    "Python", "SQL", "Pandas", "NumPy",
+    "Statistics", "Streamlit", "Plotly",
+    "Machine Learning", "SHAP"
+  ],
+
+  domains: "Banking · payments · financial analytics · fraud risk",
+  relevantTo: "Payment platforms, fintech companies and banking analytics teams",
+
+  implemented: [
+    "Generated and analyzed 9,900 synthetic payment transactions across six Southeast Asian markets",
+    "Built a reproducible Python data cleaning and analytics workflow",
+    "Implemented SQL-based payment analysis using SQLite",
+    "Created payment success, failure and transaction volume KPIs",
+    "Developed an interactive Streamlit dashboard with country and payment-method filters",
+    "Performed exploratory data analysis and statistical hypothesis testing",
+    "Built simulated A/B testing and statistical reporting workflows",
+    "Developed a prototype fraud detection workflow using synthetic data",
+    "Added fraud model evaluation and explainability components",
+    "Created business reports and documented analytical findings",
+    "Published source code, tests and documentation on GitHub",
+    "Deployed a Streamlit Community Cloud demonstration"
+  ],
+
+  proposed: [
+    "Validate fraud models on independently sourced, representative datasets",
+    "Measure real-world false-positive and missed-fraud costs",
+    "Implement production data drift and model monitoring",
+    "Conduct a real randomized A/B experiment",
+    "Improve deployment reliability and public accessibility"
+  ],
+
+  executiveSummary: "FinGuard AI is a completed portfolio prototype demonstrating an end-to-end financial analytics workflow. It combines synthetic payment data, Python, SQL, statistical analysis, interactive dashboards and fraud detection research. The project is designed to demonstrate reproducible analysis and business-oriented decision support, not production fraud detection.",
+
+  businessProblem: "Payment businesses need to understand transaction failures, monitor payment performance and investigate potentially fraudulent activity while avoiding unnecessary disruption to legitimate customers.",
+
+  stakeholders: [
+    "Payment operations teams",
+    "Financial and business analysts",
+    "Fraud and risk analysts",
+    "Product managers"
+  ],
+
+  objectives: [
+    "Analyze payment success and failure patterns",
+    "Monitor financial KPIs across markets and payment methods",
+    "Evaluate simulated payment optimization scenarios",
+    "Explore fraud detection and model explainability",
+    "Present analytical findings through an interactive dashboard"
+  ],
+
+  successMetrics: [
+    "Payment success and failure rates",
+    "Attempted transaction value and successful payment volume",
+    "Statistical test results and confidence intervals",
+    "Simulated A/B testing effect sizes",
+    "Fraud model evaluation on synthetic test data"
+  ],
+
+  dataset: "9,900 synthetically generated payment transactions across Indonesia, Malaysia, the Philippines, Singapore, Thailand and Vietnam. The dataset is generated for portfolio demonstration and contains no real customer transactions. Payment failure rate must not be interpreted as fraud prevalence.",
+
+  cleaning: "Implemented Python-based transaction data cleaning and preparation, with cleaned transaction outputs available in the repository.",
+
+  eda: "Explored transaction outcomes, payment methods, country-level performance and financial KPIs. The synthetic dataset showed a 92.14% payment success rate and 7.86% payment failure rate.",
+
+  featureEngineering: "Prepared transaction-derived analytical inputs and fraud-related features for the prototype workflows. The repository contains the supporting Python modules.",
+
+  architecture: [
+    { label: "Synthetic transaction generation" },
+    { label: "Python cleaning and preparation" },
+    { label: "SQLite and payment analytics" },
+    { label: "EDA and statistical testing" },
+    { label: "Simulated A/B testing" },
+    { label: "Fraud modeling and evaluation" },
+    { label: "Streamlit dashboard" },
+    { label: "GitHub and cloud deployment" }
+  ],
+
+  techStack: [
+    "Python", "SQLite", "SQL", "Pandas",
+    "NumPy", "SciPy", "Statsmodels",
+    "Plotly", "Streamlit", "SHAP"
+  ],
+
+  modelSelection: "Implemented a prototype fraud modeling and evaluation workflow. Model selection is exploratory and based on synthetic data; no production model effectiveness is claimed.",
+
+  baseline: "Payment performance is summarized using observed synthetic transaction outcomes. Fraud model comparisons and any baseline-specific metrics should be read from the reproducible evaluation reports before numerical claims are added.",
+
+  evaluation: [
+    "Automated project tests passed before GitHub publication",
+    "Fraud evaluation workflow and synthetic evaluation fixtures are included in the repository",
+    "Model explainability functionality is included",
+    "No independently validated real-world fraud performance is claimed",
+    "Exact PR-AUC, precision and recall values are intentionally omitted until verified from evaluation artifacts"
+  ],
+
+  results: "Analyzed 9,900 synthetic payment transactions. The dataset showed 92.14% successful payments and 7.86% failed payments, approximately SGD 24.83 million in attempted transaction value and SGD 22.90 million in successful payment volume. A simulated A/B scenario reported a +2.80 percentage-point uplift; this is not an observed experimental result. The interactive dashboard and supporting analytics workflows were implemented.",
+
+  businessImpact: "Demonstrates how payment teams could investigate failure patterns, monitor transaction KPIs and explore fraud-related decisions. No measured production revenue improvement, fraud reduction or customer impact is claimed.",
+
+  limitations: [
+    "All transaction data is synthetic",
+    "Payment failure rate is not a fraud rate",
+    "Fraud detection is a research prototype, not a production-ready service",
+    "Simulated A/B results are not evidence of real-world uplift",
+    "No real-world financial benefit or model accuracy is claimed",
+    "Cloud application accessibility should be verified before sharing the live demo"
+  ],
+
+  futureImprovements: [
+    "Evaluate on representative external datasets",
+    "Report verified fraud model metrics and operating thresholds",
+    "Quantify false-positive and false-negative business costs",
+    "Implement production-style drift monitoring",
+    "Strengthen deployment reliability"
+  ],
+
+  workflow: {
+    "Problem Definition": "done",
+    "Data Collection": "done",
+    "Data Cleaning": "done",
+    "Analysis": "done",
+    "Statistics": "done",
+    "Modeling": "done",
+    "Evaluation": "done",
+    "Business Decision": "done",
+    "Deployment": "done",
+    "Monitoring": "todo"
+  },
+
+  image: "",
+
+  links: {
+    github: "https://github.com/ujjwalsahu028/FinGuard-AI",
+    live: "https://finguard-ai-rhckg4jpp82a5ap42hajcg.streamlit.app",
+    docs: "https://github.com/ujjwalsahu028/FinGuard-AI/blob/main/README.md"
+  }
+},
+
 
     /* ---------- Project 06 ---------- */
     {
