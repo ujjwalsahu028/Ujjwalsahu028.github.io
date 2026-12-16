@@ -93,8 +93,8 @@ window.SITE = {
 
   skills: [
     { category: "Programming", items: [
-      { name: "Python", status: "practiced", evidence: "Gold Alert Bot" },
-      { name: "SQL", status: "learning" },
+      { name: "Python", status: "project", evidence: "RetailMind AI, FinGuard AI, Gold Alert Bot" },
+      { name: "SQL", status: "project", evidence: "RetailMind AI (SQLite analytics)" },
       { name: "Object-Oriented Programming", status: "planned" },
       { name: "Data Structures", status: "planned" },
       { name: "Exception Handling", status: "planned" },
@@ -105,9 +105,9 @@ window.SITE = {
     ]},
     { category: "Data Analysis", items: [
       { name: "NumPy", status: "learning" },
-      { name: "Pandas", status: "practiced", evidence: "Gold Alert Bot" },
+      { name: "Pandas", status: "project", evidence: "RetailMind AI (CSV validation and RFM)" },
       { name: "Exploratory Data Analysis", status: "planned" },
-      { name: "Data Cleaning", status: "planned" },
+      { name: "Data Cleaning", status: "project", evidence: "RetailMind AI (row validation and rejection audit)" },
       { name: "Feature Engineering", status: "planned" },
       { name: "Excel", status: "planned" }
     ]},
@@ -126,7 +126,7 @@ window.SITE = {
     { category: "Data Visualization", items: [
       { name: "Matplotlib", status: "planned" },
       { name: "Seaborn", status: "planned" },
-      { name: "Plotly", status: "planned" },
+      { name: "Plotly", status: "project", evidence: "RetailMind AI (interactive charts)" },
       { name: "Power BI", status: "planned" },
       { name: "Tableau", status: "learning" }
     ]},
@@ -162,7 +162,7 @@ window.SITE = {
       { name: "PostgreSQL", status: "planned" },
       { name: "ETL and ELT", status: "planned" },
       { name: "Apache Spark", status: "planned" },
-      { name: "Git and GitHub", status: "practiced", evidence: "Public repositories" },
+      { name: "Git and GitHub", status: "project", evidence: "RetailMind AI (published source repository)" },
       { name: "FastAPI", status: "planned" },
       { name: "Docker", status: "planned" },
       { name: "AWS", status: "planned" },
@@ -190,6 +190,72 @@ window.SITE = {
   workflowStages: ["Problem Definition", "Data Collection", "Data Cleaning", "Analysis", "Statistics", "Modeling", "Evaluation", "Business Decision", "Deployment", "Monitoring"],
 
   projects: [
+
+    /* ---------- Featured Project: RetailMind AI ---------- */
+    {
+      id: "retailmind-ai",
+      number: "02",
+      title: "RetailMind AI",
+      category: "Retail & E-commerce Sales Analytics",
+      status: "completed",
+      version: "v1.0",
+      summary: "A deployed e-commerce sales analytics dashboard using Python, SQL and Streamlit, featuring validated CSV imports, sales KPIs, product and market performance, RFM customer segmentation, and downloadable reports.",
+      showWorkflow: true,
+      tools: ["Python", "SQL", "Pandas", "SQLite", "SQLAlchemy", "Streamlit", "Plotly", "pytest"],
+      domains: "Retail · e-commerce · sales analytics · customer retention",
+      relevantTo: "E-commerce operations, merchandising and CRM analytics teams",
+      implemented: [
+        "Built an interactive Streamlit dashboard with revenue, orders, customers, units and average order value KPIs",
+        "Processed 1,254 accepted order lines in a synthetic dataset spanning 625 orders and 150 customers",
+        "Added date, market and category filters for sales reporting",
+        "Implemented CSV import, data validation, rejection auditing and snapshot replacement",
+        "Used SQLite and SQLAlchemy for parameterized SQL aggregation and reproducible metrics",
+        "Built monthly sales, market ranking and product performance views with Plotly",
+        "Implemented customer RFM scoring and rule-based segmentation",
+        "Added evidence-based operational recommendations and downloadable CSV reports",
+        "Published source code, tests and documentation on GitHub",
+        "Deployed an interactive Streamlit Community Cloud dashboard"
+      ],
+      proposed: [
+        "Add independently sourced retail data and broader validation",
+        "Extend the data model to include returns, costs, margins and inventory",
+        "Evaluate demand forecasting against a naive baseline",
+        "Explore market basket analysis and controlled A/B experiments"
+      ],
+      executiveSummary: "RetailMind AI is a completed sales analytics portfolio application that transforms uploaded order-line CSV data into validated, filterable business reports. The deployed demonstration uses synthetic Southeast Asian retail transactions; it is not a production retail system or a machine-learning forecasting model.",
+      businessProblem: "Retail teams need a reliable way to understand sales by month, market and product, identify customers for retention outreach, and turn transaction patterns into actionable next steps.",
+      stakeholders: ["E-commerce operations managers", "Merchandising and category managers", "Marketing and CRM teams", "Business and data analysts"],
+      objectives: ["Monitor revenue and order performance across markets", "Identify leading products and changes in sales mix", "Segment customers using recency, frequency and monetary value", "Export reproducible reports and audit rejected input rows"],
+      successMetrics: ["Revenue, orders, units, customers and average order value", "Market and SKU-level sales contribution", "RFM segment sizes and purchase behavior", "CSV acceptance and rejection counts", "Automated test results"],
+      dataset: "Synthetic order-line CSV representing January–June 2026 sales in Singapore, Malaysia and Indonesia. The unfiltered sample has 1,254 accepted lines, 625 distinct orders, 150 fictional customers and SGD 68,993.80 revenue. No real customer data is claimed.",
+      cleaning: "Validated required fields, dates, identifiers, quantities and SGD prices; normalized text, excluded invalid or inconsistent records, deduplicated normalized rows and exposed a rejection audit.",
+      eda: "Interactive monthly revenue, market and product performance analysis, with filters for dates, markets and categories.",
+      featureEngineering: "Computed order-level and customer-level aggregate metrics and recency, frequency and monetary (RFM) scores for deterministic customer segments.",
+      architecture: [
+        { label: "Synthetic sample / uploaded CSV" },
+        { label: "Pandas validation and row audit" },
+        { label: "Session-local SQLite + SQLAlchemy" },
+        { label: "Parameterized SQL analytics" },
+        { label: "RFM segmentation and recommendations" },
+        { label: "Streamlit + Plotly dashboard" },
+        { label: "CSV reports and exports" }
+      ],
+      techStack: ["Python 3.12", "Pandas", "SQL", "SQLite", "SQLAlchemy", "Streamlit", "Plotly", "pytest"],
+      modelSelection: "No predictive ML model is implemented. Customer segmentation and recommendations use transparent, rule-based RFM and transaction analysis.",
+      baseline: "Unfiltered synthetic sample used as a reproducible reference for filtered report checks.",
+      evaluation: ["Verified sample dashboard totals: 625 orders, 150 customers, 1,635 units and SGD 68,993.80 revenue", "Sample import reports 1,254 of 1,254 sales lines accepted", "Repository includes automated data pipeline and dashboard tests"],
+      results: "The Streamlit dashboard displays SGD 68,993.80 revenue, 625 distinct orders, 150 customers, 1,635 units sold and SGD 110.39 average order value for the unfiltered synthetic sample. It provides sales charts, customer segmentation, operational actions and CSV exports.",
+      businessImpact: "Demonstrates a repeatable workflow for identifying product concentration and customer-retention candidates. Recommendations are hypotheses; no measured real-world revenue or retention uplift is claimed.",
+      limitations: ["All demo transactions are synthetic", "SQLite is in-memory and session-local; uploaded snapshots are not persistent", "CSV import is limited to 10 MB and 100,000 data rows", "Costs, returns, taxes, exchange rates and inventory are not modeled", "No demand forecast, A/B test or predictive ML model has been implemented"],
+      futureImprovements: ["Add validated real or public retail datasets", "Incorporate margins, returns and inventory", "Benchmark demand forecasts", "Explore basket analysis and experiment design", "Add more dashboard screenshots and documentation"],
+      workflow: { "Problem Definition": "done", "Data Collection": "done", "Data Cleaning": "done", "Analysis": "done", "Statistics": "todo", "Modeling": "todo", "Evaluation": "done", "Business Decision": "done", "Deployment": "done", "Monitoring": "todo" },
+      image: "",
+      links: {
+        github: "https://github.com/ujjwalsahu028/RetailMind-AI",
+        live: "https://retailmind-ai-myja7y7stgymng2bfzlszn.streamlit.app/",
+        docs: "https://github.com/ujjwalsahu028/RetailMind-AI/blob/main/README.md"
+      }
+    },
 
     /* ---------- Completed ---------- */
     {
@@ -286,34 +352,6 @@ window.SITE = {
       workflow: { "Problem Definition": "progress" },
       image: "",
       links: { github: "", live: "", docs: "" }     // add the repo link once it exists
-    },
-
-    /* ---------- Project 02 ---------- */
-    {
-      id: "retailmind-ai",
-      number: "02",
-      title: "RetailMind AI",
-      category: "Retail & E-commerce Analytics",
-      status: "planned",
-      version: "",
-      summary: "Sales, customer and demand analytics for a retail business: from dashboards and RFM segments to demand forecasts and A/B tests.",
-      showWorkflow: true,
-      tools: ["Python", "SQL", "Pandas", "Excel", "Power BI", "Tableau", "Statistics", "Machine Learning"],
-      domains: "Retail · e-commerce",
-      relevantTo: "Shopee, Amazon, Lazada, Alibaba",
-      implemented: [],
-      proposed: ["Sales analysis", "Revenue and profit dashboards", "Customer segmentation", "RFM analysis", "Product performance analysis", "Market basket analysis", "A/B testing", "Demand forecasting", "Business recommendations"],
-      executiveSummary: "RetailMind AI is a planned analytics project that answers the questions a retail team asks every week: what is selling, to whom, how profitable it is and what demand will look like next.",
-      businessProblem: "Retail businesses need to understand sales performance, customer behaviour, profitability and product demand.",
-      stakeholders: ["Merchandising and category managers", "Marketing and CRM teams", "Operations and finance teams"],
-      objectives: ["Identify top and underperforming products, regions and segments", "Segment customers with RFM to target campaigns", "Find products that are bought together", "Forecast demand to support stocking decisions", "Test changes with proper A/B tests"],
-      successMetrics: ["Revenue, profit and margin by segment", "Repeat-purchase rate by RFM segment", "Forecast error versus a naive seasonal baseline", "Statistical significance and effect size in A/B tests"],
-      dataset: "To be selected from public retail / e-commerce datasets. Any synthetic data will be clearly labeled.",
-      cleaning: "", eda: "", featureEngineering: "",
-      architecture: [{ label: "Raw sales data" }, { label: "Cleaning & modelling (SQL / Pandas)" }, { label: "Analysis: RFM, basket, A/B" }, { label: "Demand forecasting" }, { label: "Dashboards (Power BI / Tableau)" }, { label: "Recommendations" }],
-      techStack: ["Python", "SQL", "Pandas", "Excel", "Power BI", "Tableau", "Statistics", "Machine Learning"],
-      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
-      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
     },
 
     /* ---------- Project 03 ---------- */
