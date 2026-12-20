@@ -50,7 +50,7 @@ window.SITE = {
       github:   "https://github.com/ujjwalsahu028",
       linkedin: "https://www.linkedin.com/in/ujjwal-sahu-14a938363/",
       email:    "",        // e.g. "yourname@gmail.com"  (shown publicly on the site!)
-      resume:   "",        // put resume.pdf inside assets/resume/ then write "assets/resume/resume.pdf"
+      resume:   "https://ujjwalsahu028.github.io/assets/resume/resume.pdf",
       youtube:  "",        // your channel URL
       tableau:  ""         // your Tableau Public profile URL
     }
