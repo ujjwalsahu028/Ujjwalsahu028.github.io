@@ -359,55 +359,139 @@ window.SITE = {
       id: "retentioniq-ai",
       number: "03",
       title: "RetentionIQ AI",
-      category: "Customer Churn Prediction",
-      status: "planned",
+      category: "Subscription analytics",
+      status: "completed",
       version: "",
-      summary: "Predict which customers are likely to leave, explain why, and recommend retention actions with a cost-benefit view.",
-      showWorkflow: true,
-      tools: ["Python", "SQL", "Scikit-learn", "XGBoost", "SHAP", "MLflow", "Streamlit"],
-      domains: "Subscription businesses · telecom · streaming",
-      relevantTo: "Grab, Netflix, Spotify, telecom and subscription businesses",
-      implemented: [],
-      proposed: ["Customer behaviour analysis", "Churn prediction", "Customer segmentation", "Feature engineering", "Classification models", "Model explainability", "Customer lifetime value analysis", "Retention campaign recommendations", "Cost-benefit analysis", "Experiment tracking"],
-      executiveSummary: "RetentionIQ AI is a planned end-to-end churn project: from understanding customer behaviour to a model, an explanation of its drivers and a campaign recommendation judged by cost and benefit.",
-      businessProblem: "Companies lose revenue when customers stop using their products or services.",
-      stakeholders: ["Customer-success and retention teams", "Product managers", "Marketing and CRM teams"],
-      objectives: ["Predict which customers are likely to churn", "Explain the drivers behind churn", "Prioritise retention actions with cost-benefit analysis", "Estimate customer lifetime value"],
-      successMetrics: ["PR-AUC and recall at top-k compared with a baseline", "Calibration of predicted probabilities", "Net benefit of a retention campaign versus its cost", "Stability across customer segments"],
-      dataset: "To be selected from public telecom / subscription churn datasets.",
-      cleaning: "", eda: "", featureEngineering: "",
-      architecture: [{ label: "Customer data" }, { label: "Feature engineering" }, { label: "Model training (Scikit-learn / XGBoost)" }, { label: "Experiment tracking (MLflow)" }, { label: "Explainability (SHAP)" }, { label: "Streamlit app" }],
-      techStack: ["Python", "SQL", "Scikit-learn", "XGBoost", "SHAP", "MLflow", "Streamlit"],
-      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
-      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+      summary: "Ranks subscribers by 30-day churn risk and compares model precision with the underlying churn rate.",
+      showWorkflow: false,
+      tools: [
+        "Python",
+        "SQL",
+        "scikit-learn",
+        "Streamlit",
+        "XGBoost"
+      ],
+      implemented: [
+        "Built 23 features and separated customers and time periods across splits",
+        "Compared five models and selected a 3.23% probability threshold using validation F1"
+      ],
+      proposed: [
+        "Validate targeting with a randomized campaign."
+      ],
+      businessProblem: "Which subscribers should a retention team investigate before offering discounts?",
+      dataset: "50,000 simulated Singapore subscribers from January 2024 to December 2025.",
+      techStack: [
+        "Python",
+        "SQL",
+        "scikit-learn",
+        "Streamlit",
+        "XGBoost"
+      ],
+      modelSelection: "Logistic regression led on validation average precision.",
+      baseline: "The held-out cohort had 167 departures among 6,932 subscribers (2.41%).",
+      evaluation: [
+        "Average precision 0.03936 versus 0.02409 at baseline",
+        "ROC AUC 0.56958 and Brier score 0.023458"
+      ],
+      results: "Precision reached 3.44% on the November 30 cohort. Most flagged subscribers stayed.",
+      limitations: [
+        "Weak discrimination on synthetic data",
+        "Campaign effects are simulated. The scores cannot establish who would respond to an offer."
+      ],
+      image: "",
+      links: {
+        "github": "https://github.com/ujjwalsahu028/RetentionIQ-AI",
+        "live": "",
+        "docs": "https://github.com/ujjwalsahu028/RetentionIQ-AI/blob/main/README.md"
+      },
+      stakeholders: [
+        "Retention analysts"
+      ],
+      architecture: [
+        {
+          "label": "Subscription events"
+        },
+        {
+          "label": "Customer snapshots"
+        },
+        {
+          "label": "Churn scores"
+        }
+      ],
+      businessImpact: "Compare targeting strategies before funding a campaign.",
+      futureImprovements: [
+        "Validate targeting with a randomized campaign."
+      ],
+      executiveSummary: "The churn model finds a small increase in risk over the base rate. A campaign still needs evidence of customer response."
     },
 
     /* ---------- Project 04 ---------- */
     {
       id: "supplychain-ai",
       number: "04",
-      title: "SupplyChain AI",
-      category: "Logistics, Delivery Analytics & ML Deployment",
-      status: "planned",
+      title: "SupplyChain",
+      category: "Logistics and delivery forecasting",
+      status: "completed",
       version: "",
-      summary: "Predict delivery time and late-delivery risk, then serve the model through an API with monitoring.",
-      showWorkflow: true,
-      tools: ["Python", "SQL", "PostgreSQL", "Pandas", "Machine Learning", "FastAPI", "Docker", "MLflow", "AWS"],
-      domains: "Logistics · delivery · operations",
-      relevantTo: "Grab, Gojek, Uber, DHL and logistics companies",
-      implemented: [],
-      proposed: ["Delivery time prediction", "Late delivery risk analysis", "Demand forecasting", "Operational analytics", "Data ingestion pipelines", "ETL workflows", "Interactive dashboards", "Prediction API", "Docker deployment", "Model monitoring", "Operational recommendations"],
-      executiveSummary: "SupplyChain AI is a planned project that goes from raw delivery data to a deployed prediction service: data pipeline, model, API, container and monitoring.",
-      businessProblem: "Delivery delays increase operational costs and reduce customer satisfaction.",
-      stakeholders: ["Operations and logistics managers", "Dispatch and driver-allocation teams", "Customer-experience teams"],
-      objectives: ["Predict delivery time and late-delivery risk", "Find the operational drivers of delay", "Serve predictions through an API", "Monitor model health over time"],
-      successMetrics: ["MAE / RMSE of delivery time versus a baseline", "Precision and recall for late-delivery risk", "API response time", "Drift and performance-monitoring signals"],
-      dataset: "To be selected from public logistics / delivery datasets. Any synthetic data will be clearly labeled.",
-      cleaning: "", eda: "", featureEngineering: "",
-      architecture: [{ label: "Source data" }, { label: "ETL (Python / SQL)" }, { label: "PostgreSQL" }, { label: "Training & tracking (MLflow)" }, { label: "FastAPI service in Docker" }, { label: "Monitoring & dashboard" }],
-      techStack: ["Python", "SQL", "PostgreSQL", "Pandas", "Machine Learning", "FastAPI", "Docker", "MLflow", "AWS (where appropriate)"],
-      modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
-      workflow: {}, image: "", links: { github: "", live: "", docs: "" }
+      summary: "Estimates transit time and ranks shipments by late-delivery risk so dispatchers can prioritize limited review slots.",
+      showWorkflow: false,
+      tools: [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Streamlit"
+      ],
+      implemented: [
+        "Estimated transit hours with Ridge regression",
+        "Scored late deliveries with logistic regression",
+        "Simulated daily intervention queues"
+      ],
+      proposed: [
+        "Test predictions against observed carrier data."
+      ],
+      businessProblem: "Which shipments are likely to miss a delivery promise, and how accurate is the estimated arrival time?",
+      dataset: "100,000 synthetic domestic shipments across six Southeast Asian countries. The November and December 2025 test set contains 16,628 dispatches.",
+      techStack: [
+        "Python",
+        "scikit-learn",
+        "FastAPI",
+        "Streamlit"
+      ],
+      modelSelection: "Separate models estimate duration and the probability of missing a promise.",
+      baseline: "Historical route averages had a mean absolute error of 10.609 hours.",
+      evaluation: [
+        "Transit MAE 8.961 hours and RMSE 12.575 hours",
+        "Late risk average precision 0.3273 and ROC AUC 0.7151"
+      ],
+      results: "Ridge reduced mean absolute error by 15.5%. At a risk threshold of 0.13, recall was 76.02% and precision was 25.77%.",
+      limitations: [
+        "The network and delays are synthetic. Prioritizing a shipment does not establish that an intervention prevents a delay."
+      ],
+      image: "",
+      links: {
+        "github": "https://github.com/ujjwalsahu028/SupplyChain",
+        "live": "",
+        "docs": "https://github.com/ujjwalsahu028/SupplyChain/blob/main/README.md"
+      },
+      stakeholders: [
+        "Dispatch supervisors"
+      ],
+      architecture: [
+        {
+          "label": "Shipment records"
+        },
+        {
+          "label": "Dispatch features"
+        },
+        {
+          "label": "ETA and risk API"
+        }
+      ],
+      businessImpact: "Helps supervisors prioritize a daily review list.",
+      futureImprovements: [
+        "Test predictions against observed carrier data."
+      ],
+      executiveSummary: "Transit error and missed promises answer different operational questions. The dashboard reports both."
     },
 
     /* ---------- Project 05 ---------- */
@@ -528,7 +612,7 @@ window.SITE = {
     "Fraud detection is a research prototype, not a production-ready service",
     "Simulated A/B results are not evidence of real-world uplift",
     "No real-world financial benefit or model accuracy is claimed",
-    "Cloud application accessibility should be verified before sharing the live demo"
+    "The public demo is unavailable. Use the repository instructions to run the application locally."
   ],
 
   futureImprovements: [
@@ -556,11 +640,221 @@ window.SITE = {
 
   links: {
     github: "https://github.com/ujjwalsahu028/FinGuard-AI",
-    live: "https://finguard-ai-rhckg4jpp82a5ap42hajcg.streamlit.app",
+    live: "",
     docs: "https://github.com/ujjwalsahu028/FinGuard-AI/blob/main/README.md"
   }
 },
 
+
+    /* ---------- Project 07 ---------- */
+    {
+      id: "creditiq",
+      number: "07",
+      title: "CreditIQ",
+      category: "Credit risk and explainability",
+      status: "completed",
+      version: "",
+      summary: "Estimates next-month default risk, explains individual scores and lets analysts explore how review capacity changes lending decisions.",
+      showWorkflow: false,
+      tools: [
+        "Python",
+        "scikit-learn",
+        "SHAP",
+        "Streamlit",
+        "FastAPI",
+        "Tableau"
+      ],
+      implemented: [
+        "Derived eight predictors excluding identifiers, demographics and the target",
+        "Explained tree margins with SHAP before sigmoid calibration",
+        "Built a policy simulator and a synthetic profile lab"
+      ],
+      proposed: [
+        "Evaluate calibration on newer independent cohorts."
+      ],
+      businessProblem: "How accurately can repayment history predict default, and which factors drive a score?",
+      dataset: "UCI Default of Credit Card Clients, Taiwan, 2005. Of 30,000 clients, 6,636 defaulted.",
+      techStack: [
+        "Python",
+        "scikit-learn",
+        "SHAP",
+        "Streamlit",
+        "FastAPI",
+        "Tableau"
+      ],
+      modelSelection: "Histogram gradient boosting achieved the lowest validation Brier loss.",
+      baseline: "The dummy classifier scored 0.5000 ROC AUC and 0.1780 Brier loss.",
+      evaluation: [
+        "Test ROC AUC 0.7795 and average precision 0.5636",
+        "Brier loss 0.1389"
+      ],
+      results: "At a 50% probability threshold, precision was 69.04% and recall was 35.48%. Random forest achieved slightly higher average precision at 0.5657.",
+      limitations: [
+        "One historical cohort cannot establish present-day accuracy, fairness or suitability for underwriting."
+      ],
+      image: "",
+      links: {
+        "github": "https://github.com/ujjwalsahu028/CreditIQ",
+        "live": "https://creditiq-eutkrayuazimzbsbdrwuam.streamlit.app/",
+        "docs": "https://github.com/ujjwalsahu028/CreditIQ/blob/main/README.md"
+      },
+      stakeholders: [
+        "Credit risk analysts"
+      ],
+      architecture: [
+        {
+          "label": "Repayment history"
+        },
+        {
+          "label": "Calibrated scores"
+        },
+        {
+          "label": "Policy simulator"
+        }
+      ],
+      businessImpact: "Shows how a threshold affects the balance between missed defaults and manual reviews.",
+      futureImprovements: [
+        "Evaluate calibration on newer independent cohorts."
+      ],
+      executiveSummary: "The dashboard compares predicted and observed risk across 6,024 test clients, including 1,395 defaults."
+    },
+
+    /* ---------- Project 08 ---------- */
+    {
+      id: "fraudlens",
+      number: "08",
+      title: "FraudLens",
+      category: "Payment fraud analytics",
+      status: "completed",
+      version: "",
+      summary: "Ranks suspicious payments for a 200-case review queue and shows how many labeled frauds fall outside it.",
+      showWorkflow: false,
+      tools: [
+        "Python",
+        "NumPy",
+        "SQLite",
+        "Streamlit"
+      ],
+      implemented: [
+        "Separated fitting, calibration, validation and testing",
+        "Compared fraud rankings and simulated review, escalation and overflow decisions"
+      ],
+      proposed: [
+        "Compare review policies on independent transaction data."
+      ],
+      businessProblem: "How much fraud can a team identify with a fixed review budget?",
+      dataset: "100,000 synthetic payments across 120 days, including 2,410 labeled frauds. The final 20% formed the holdout.",
+      techStack: [
+        "Python",
+        "NumPy",
+        "SQLite",
+        "Streamlit"
+      ],
+      modelSelection: "Compared models on validation average precision, using precision at 200 to break ties.",
+      baseline: "Holdout fraud prevalence was 2.335%. Isolation Forest achieved 0.06014 average precision.",
+      evaluation: [
+        "Holdout average precision 0.13438 and ROC AUC 0.79880",
+        "Brier score 0.02122"
+      ],
+      results: "The top 200 payments contained 50 of 467 frauds. Precision was 25%, with 417 frauds outside the queue.",
+      limitations: [
+        "Synthetic labels and assumed recovery costs limit the financial simulation. The retrospective queue has limited coverage."
+      ],
+      image: "",
+      links: {
+        "github": "https://github.com/ujjwalsahu028/FraudLens",
+        "live": "",
+        "docs": "https://github.com/ujjwalsahu028/FraudLens/blob/main/README.md"
+      },
+      stakeholders: [
+        "Fraud reviewers"
+      ],
+      architecture: [
+        {
+          "label": "SQLite payments"
+        },
+        {
+          "label": "Calibrated ranking"
+        },
+        {
+          "label": "Review desk"
+        }
+      ],
+      businessImpact: "Quantifies the coverage lost when review capacity is limited.",
+      futureImprovements: [
+        "Compare review policies on independent transaction data."
+      ],
+      executiveSummary: "A ranked list concentrates fraud in the first 200 cases but misses most positives."
+    },
+
+    /* ---------- Project 09 ---------- */
+    {
+      id: "adspend-optimizer",
+      number: "09",
+      title: "AdSpend Optimizer",
+      category: "Marketing analytics",
+      status: "completed",
+      version: "",
+      summary: "Flags campaigns for investigation and compares three ways to allocate a hypothetical SGD 100,000 monthly budget.",
+      showWorkflow: false,
+      tools: [
+        "Python",
+        "SQL",
+        "SciPy",
+        "Streamlit"
+      ],
+      implemented: [
+        "Linked ten SQL analyses to campaign performance reports",
+        "Applied review rules to identify 46 campaigns",
+        "Optimized contribution subject to channel spending limits"
+      ],
+      proposed: [
+        "Estimate response curves from controlled experiments."
+      ],
+      businessProblem: "How should a marketing team distribute spend when additional investment yields progressively fewer orders?",
+      dataset: "Simulated 2025 ledger covering 75 campaigns, five channels and 69,229 orders.",
+      techStack: [
+        "Python",
+        "SQL",
+        "SciPy",
+        "Streamlit"
+      ],
+      modelSelection: "SciPy optimizes illustrative response curves at a 40% pre-marketing margin.",
+      baseline: "At the same budget, historical shares modeled SGD 104,671 in contribution after spend and equal shares modeled SGD 102,777.",
+      evaluation: [
+        "Historical simulated ROAS 7.37x",
+        "Blended acquisition cost SGD 59.94"
+      ],
+      results: "The optimized scenario modeled 5,155.3 expected orders and SGD 118,591 in contribution after spend.",
+      limitations: [
+        "Response curves are hypothetical. The comparison does not measure incremental revenue or realized savings."
+      ],
+      image: "",
+      links: {
+        "github": "https://github.com/ujjwalsahu028/AdSpend-Optimizer",
+        "live": "",
+        "docs": "https://github.com/ujjwalsahu028/AdSpend-Optimizer/blob/main/README.md"
+      },
+      stakeholders: [
+        "Marketing managers"
+      ],
+      architecture: [
+        {
+          "label": "Order ledger"
+        },
+        {
+          "label": "SQL campaign reports"
+        },
+        {
+          "label": "Budget scenarios"
+        }
+      ],
+      businessImpact: "Lets planners compare allocations under the same budget and margin assumptions.",
+      futureImprovements: [
+        "Estimate response curves from controlled experiments."
+      ],
+      executiveSummary: "Historical reporting and budget planning use separate calculations. Only the planning exercise uses assumed channel response curves."
+    },
 
     /* ---------- Project 06 ---------- */
     {
