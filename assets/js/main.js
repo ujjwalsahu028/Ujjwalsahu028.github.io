@@ -83,7 +83,7 @@
   (function snapshot() {
     var verified = [];
     D.skills.forEach(function (c) { c.items.forEach(function (s) { if (rank[s.status] >= rank.practiced) verified.push(s.name); }); });
-    var done = D.projects.filter(function (p) { return p.status === 'completed'; })[0];
+    var done = D.projects.filter(function (p) { return p.id === 'creditiq' && p.status === 'completed'; })[0];
     var phase = currentPhase();
     var edu = D.education[0];
     var items = [
@@ -91,7 +91,7 @@
       ['Education', [edu ? edu.degree : '', edu && edu.year ? h('small', { text: edu.year }) : null]],
       ['Target roles', [P.targetRoles.primary.slice(0, 3).join(' · '), h('small', { text: 'Also open to ML / AI engineering roles' })]],
       ['Verified skills', [verified.slice(0, 5).join(' · '), verified.length > 5 ? h('small', { text: '+' + (verified.length - 5) + ' more, see Skills' }) : null]],
-      ['Completed project', done ? [h('a', { href: 'project.html?id=' + encodeURIComponent(done.id), text: done.title }), h('small', { text: 'Python · automation · market data' })] : ['Coming soon']],
+      ['Featured project', done ? [h('a', { href: 'project.html?id=' + encodeURIComponent(done.id), text: done.title }), h('small', { text: done.tools.slice(0, 5).join(' / ') })] : ['Coming soon']],
       ['Learning now', phase ? [phase.period + ': ' + phase.title, h('small', { text: phase.topics.slice(0, 3).join(' · ') })] : ['See Learning Journey']],
       ['Availability', [P.availability, h('small', { text: P.relocation })]],
       ['Contact', [
@@ -137,13 +137,14 @@
 
   /* ================= SKILLS ================= */
   (function skills() {
-    var counts = {}, total = 0, active = 'all';
+    var counts = {}, total = 0;
     STAT.forEach(function (s) { counts[s.id] = 0; });
     D.skills.forEach(function (c) { c.items.forEach(function (s) { counts[s.status]++; total++; }); });
 
     var leg = $('legend'), chips = [];
     function setFilter(id) {
-      active = id;
+      document.querySelectorAll('#skillGrid .skill-evidence').forEach(function (el) { el.hidden = true; });
+      $('sumnote').textContent = id !== 'all' && !counts[id] ? 'No verified skills at this status. Select All to return.' : verified + ' skills demonstrated in completed projects. Select a skill to see its projects.';
       Array.prototype.forEach.call(leg.children, function (b) { b.classList.toggle('on', b.dataset.id === id); b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'); });
       chips.forEach(function (c) { c.el.classList.toggle('hide', id !== 'all' && c.status !== id); });
       document.querySelectorAll('#skillGrid .card').forEach(function (card) {
@@ -168,17 +169,24 @@
       bar.appendChild(seg);
     });
     var verified = counts.practiced + counts.project + counts.interview;
-    $('sumnote').textContent = verified + ' of ' + total + ' skills are at "Practiced" or beyond. The rest are learning or planned.';
+    $('sumnote').textContent = verified + ' skills demonstrated in completed projects. Select a skill to see its projects.';
 
     D.skills.forEach(function (cat) {
       var wrap = h('div', { class: 'chips' });
+      var evidence = h('p', { class: 'sumnote skill-evidence', 'aria-live': 'polite' });
+      evidence.hidden = true;
       cat.items.forEach(function (s) {
         var lab = STAT[rank[s.status]].label;
-        var chip = h('span', { class: 'chip', title: lab + (s.evidence ? ' · ' + s.evidence : '') }, [h('span', { class: 'sdot ' + s.status }), s.name]);
+        var chip = h('button', { type: 'button', class: 'chip', 'aria-label': s.name + ' - ' + lab + ' - ' + s.evidence, title: lab + (s.evidence ? ' · ' + s.evidence : '') }, [h('span', { class: 'sdot ' + s.status }), s.name]);
+        chip.addEventListener('click', function () {
+          var message = s.name + ' \u2014 ' + s.evidence;
+          evidence.hidden = !evidence.hidden && evidence.textContent === message;
+          evidence.textContent = message;
+        });
         wrap.appendChild(chip);
         chips.push({ el: chip, status: s.status });
       });
-      var card = h('div', { class: 'card reveal' }, [h('h3', { text: cat.category }), wrap]);
+      var card = h('div', { class: 'card reveal' }, [h('h3', { text: cat.category }), wrap, evidence]);
       $('skillGrid').appendChild(card);
     });
   })();
@@ -195,7 +203,7 @@
       th.appendChild(h('span', { class: 'badge ' + p.status, text: statusLabel(p.status) }));
       if (p.version) th.appendChild(h('span', { class: 'badge ver', text: p.version }));
       var tools = p.tools.slice(0, 5).map(function (t) { return h('span', { class: 'tag', text: t }); });
-      if (p.tools.length > 5) tools.push(h('span', { class: 'tag', text: '+' + (p.tools.length - 5) }));
+      if (p.tools.length > 5) tools.push(h('span', { class: 'tag', title: p.tools.slice(5).join(', '), text: '+' + (p.tools.length - 5) }));
       var a = h('a', { class: 'pcard reveal', href: 'project.html?id=' + encodeURIComponent(p.id), 'aria-label': p.title + ': view project details' }, [
         th,
         h('div', { class: 'pbody' }, [

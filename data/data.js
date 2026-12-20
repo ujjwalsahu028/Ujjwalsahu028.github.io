@@ -62,7 +62,7 @@ window.SITE = {
   about: {
     paragraphs: [
       "I completed my M.Sc. in Mathematics in 2024, after a B.Sc. in Mathematics, and I currently teach mathematics. Teaching trained me to break complex ideas into clear steps, which is exactly how I approach a data problem.",
-      "I also run a YouTube channel with about 17,000 subscribers. It gave me first-hand experience of audience behaviour, content strategy and analytics, and it is the idea behind my flagship project, CreatorIQ AI.",
+      "I also run a YouTube channel with about 17,000 subscribers. It gave me first-hand experience of audience behaviour, content strategy and analytics, and it is the idea behind my creator analytics project, CreatorIQ AI.",
       "I am early in my technical journey and I build in public. Every project on this site states clearly what is implemented and what is still planned."
     ],
     strengths: [
@@ -81,7 +81,7 @@ window.SITE = {
        practiced -> used in exercises or code I wrote
        project   -> applied in a finished portfolio project
        interview -> can explain and use it confidently in an interview
-     Optional: add  evidence: "where I used it"  to any skill.
+     Evidence comes from completed projects. Keep compact tags first in tools.
      --------------------------------------------------------------- */
   skillStatuses: [
     { id: "planned",   label: "Planned",         desc: "On my roadmap" },
@@ -91,87 +91,8 @@ window.SITE = {
     { id: "interview", label: "Interview Ready", desc: "Can explain and apply confidently" }
   ],
 
-  skills: [
-    { category: "Programming", items: [
-      { name: "Python", status: "project", evidence: "RetailMind AI, FinGuard AI, Gold Alert Bot" },
-      { name: "SQL", status: "project", evidence: "RetailMind AI (SQLite analytics)" },
-      { name: "Object-Oriented Programming", status: "planned" },
-      { name: "Data Structures", status: "planned" },
-      { name: "Exception Handling", status: "planned" },
-      { name: "APIs", status: "practiced", evidence: "Gold Alert Bot (Yahoo Finance, Telegram)" },
-      { name: "File Handling", status: "planned" },
-      { name: "JSON", status: "practiced", evidence: "Gold Alert Bot (news feed)" },
-      { name: "Web Scraping", status: "planned" }
-    ]},
-    { category: "Data Analysis", items: [
-      { name: "NumPy", status: "learning" },
-      { name: "Pandas", status: "project", evidence: "RetailMind AI (CSV validation and RFM)" },
-      { name: "Exploratory Data Analysis", status: "planned" },
-      { name: "Data Cleaning", status: "project", evidence: "RetailMind AI (row validation and rejection audit)" },
-      { name: "Feature Engineering", status: "planned" },
-      { name: "Excel", status: "planned" }
-    ]},
-    { category: "Statistics & Mathematics", items: [
-      { name: "Probability", status: "practiced", evidence: "M.Sc. Mathematics" },
-      { name: "Descriptive Statistics", status: "planned" },
-      { name: "Inferential Statistics", status: "planned" },
-      { name: "Hypothesis Testing", status: "planned" },
-      { name: "A/B Testing", status: "planned" },
-      { name: "Regression Analysis", status: "planned" },
-      { name: "Linear Algebra", status: "practiced", evidence: "M.Sc. Mathematics" },
-      { name: "Calculus", status: "practiced", evidence: "M.Sc. Mathematics" },
-      { name: "Statistical Modeling", status: "planned" },
-      { name: "Experiment Design", status: "planned" }
-    ]},
-    { category: "Data Visualization", items: [
-      { name: "Matplotlib", status: "planned" },
-      { name: "Seaborn", status: "planned" },
-      { name: "Plotly", status: "project", evidence: "RetailMind AI (interactive charts)" },
-      { name: "Power BI", status: "planned" },
-      { name: "Tableau", status: "learning" }
-    ]},
-    { category: "Machine Learning", items: [
-      { name: "Linear Regression", status: "planned" },
-      { name: "Logistic Regression", status: "planned" },
-      { name: "Decision Trees", status: "planned" },
-      { name: "Random Forest", status: "planned" },
-      { name: "XGBoost", status: "planned" },
-      { name: "LightGBM", status: "planned" },
-      { name: "Clustering", status: "planned" },
-      { name: "Classification", status: "planned" },
-      { name: "Regression", status: "planned" },
-      { name: "Cross-validation", status: "planned" },
-      { name: "Hyperparameter Tuning", status: "planned" },
-      { name: "Model Evaluation", status: "planned" },
-      { name: "Time Series Forecasting", status: "planned" }
-    ]},
-    { category: "Deep Learning & AI", items: [
-      { name: "Neural Networks", status: "planned" },
-      { name: "PyTorch", status: "planned" },
-      { name: "TensorFlow", status: "planned" },
-      { name: "Natural Language Processing", status: "planned" },
-      { name: "Transformers", status: "planned" },
-      { name: "Large Language Models", status: "planned" },
-      { name: "Generative AI", status: "planned" },
-      { name: "RAG", status: "planned" },
-      { name: "Embeddings", status: "planned" },
-      { name: "Vector Databases", status: "planned" },
-      { name: "Agentic AI", status: "planned" }
-    ]},
-    { category: "Data Engineering & MLOps", items: [
-      { name: "PostgreSQL", status: "planned" },
-      { name: "ETL and ELT", status: "planned" },
-      { name: "Apache Spark", status: "planned" },
-      { name: "Git and GitHub", status: "project", evidence: "RetailMind AI (published source repository)" },
-      { name: "FastAPI", status: "planned" },
-      { name: "Docker", status: "planned" },
-      { name: "AWS", status: "planned" },
-      { name: "MLflow", status: "planned" },
-      { name: "CI/CD", status: "planned" },
-      { name: "Model Monitoring", status: "planned" },
-      { name: "Data Drift Detection", status: "planned" }
-    ]}
-  ],
+  // Populated from verified project tools and methods below.
+  skills: [],
 
   /* ---------------------------------------------------------------
      4. PROJECTS
@@ -182,7 +103,7 @@ window.SITE = {
      project progresses" on the project page.
      Detail fields: executiveSummary, businessProblem, stakeholders[],
        objectives[], successMetrics[], dataset, cleaning, eda,
-       featureEngineering, architecture[{label}], techStack[],
+       featureEngineering, architecture[{label}], tools[], methods[],
        modelSelection, baseline, evaluation[], results, businessImpact,
        limitations[], futureImprovements[]
      workflow: stage -> "done" | "progress" | "todo"  (default "todo")
@@ -191,7 +112,7 @@ window.SITE = {
 
   projects: [
 
-    /* ---------- Featured Project: RetailMind AI ---------- */
+    /* ---------- RetailMind AI ---------- */
     {
       id: "retailmind-ai",
       number: "02",
@@ -201,7 +122,8 @@ window.SITE = {
       version: "v1.0",
       summary: "A deployed e-commerce sales analytics dashboard using Python, SQL and Streamlit, featuring validated CSV imports, sales KPIs, product and market performance, RFM customer segmentation, and downloadable reports.",
       showWorkflow: true,
-      tools: ["Python", "SQL", "Pandas", "SQLite", "SQLAlchemy", "Streamlit", "Plotly", "pytest"],
+      tools: ["Python","SQL","pandas","Streamlit","RFM Segmentation","SQLite","SQLAlchemy","Plotly","Data Cleaning","Business KPI Analysis","pytest"],
+      methods: ["Exploratory Data Analysis","Decision Support","Git"],
       domains: "Retail · e-commerce · sales analytics · customer retention",
       relevantTo: "E-commerce operations, merchandising and CRM analytics teams",
       implemented: [
@@ -240,7 +162,6 @@ window.SITE = {
         { label: "Streamlit + Plotly dashboard" },
         { label: "CSV reports and exports" }
       ],
-      techStack: ["Python 3.12", "Pandas", "SQL", "SQLite", "SQLAlchemy", "Streamlit", "Plotly", "pytest"],
       modelSelection: "No predictive ML model is implemented. Customer segmentation and recommendations use transparent, rule-based RFM and transaction analysis.",
       baseline: "Unfiltered synthetic sample used as a reproducible reference for filtered report checks.",
       evaluation: ["Verified sample dashboard totals: 625 orders, 150 customers, 1,635 units and SGD 68,993.80 revenue", "Sample import reports 1,254 of 1,254 sales lines accepted", "Repository includes automated data pipeline and dashboard tests"],
@@ -267,7 +188,8 @@ window.SITE = {
       version: "",
       summary: "A Python bot that analyses gold (XAUUSD) across seven timeframes and sends a structured brief to Telegram and WhatsApp.",
       showWorkflow: false,
-      tools: ["Python", "pandas", "yfinance", "requests", "Telegram API"],
+      tools: ["Python","pandas","yfinance","Flask","Telegram Bot API","Requests","CallMeBot","Technical Indicators"],
+      methods: ["Git"],
       domains: "Financial markets · automation",
       relevantTo: "",
       implemented: [
@@ -298,7 +220,6 @@ window.SITE = {
         { label: "Yahoo Finance + news feed" }, { label: "pandas processing" }, { label: "Indicators & rule-based score" },
         { label: "Brief builder" }, { label: "Telegram / WhatsApp" }
       ],
-      techStack: ["Python", "pandas", "yfinance", "requests", "ephem", "Telegram Bot API", "CallMeBot"],
       modelSelection: "Rule-based scoring (six weighted factors) was chosen for transparency while I learn. It is not a machine-learning model.",
       baseline: "",
       evaluation: [],
@@ -321,12 +242,12 @@ window.SITE = {
       id: "creatoriq-ai",
       number: "01",
       title: "CreatorIQ AI",
-      category: "Flagship Data Science & AI Project",
+      category: "Creator analytics prototype",
       status: "in-development",
       version: "v0.1",
       summary: "An analytics and AI assistant that helps content creators understand their audience, forecast growth and improve content strategy.",
       showWorkflow: true,
-      tools: ["Python", "SQL", "Pandas", "NumPy", "Machine Learning", "Time Series", "NLP", "Power BI", "FastAPI", "Streamlit", "Generative AI"],
+      tools: [],
       domains: "Creator economy · social media · digital marketing · content platforms",
       relevantTo: "",
       implemented: ["Basic Python console welcome interface (v0.1)"],
@@ -347,7 +268,6 @@ window.SITE = {
         { label: "YouTube Data API / exports" }, { label: "Python ingestion" }, { label: "SQL storage" },
         { label: "Cleaning & features (Pandas)" }, { label: "Forecasting & NLP models" }, { label: "Dashboard (Power BI / Streamlit)" }, { label: "AI creator assistant" }
       ],
-      techStack: ["Python", "SQL", "Pandas", "NumPy", "Machine Learning", "Time Series", "NLP", "Power BI", "FastAPI", "Streamlit", "Generative AI"],
       modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
       workflow: { "Problem Definition": "progress" },
       image: "",
@@ -364,13 +284,8 @@ window.SITE = {
       version: "",
       summary: "Ranks subscribers by 30-day churn risk and compares model precision with the underlying churn rate.",
       showWorkflow: false,
-      tools: [
-        "Python",
-        "SQL",
-        "scikit-learn",
-        "Streamlit",
-        "XGBoost"
-      ],
+      tools: ["Python","SQL","scikit-learn","Churn Modeling","Streamlit","SQLite","pandas","NumPy","Plotly","XGBoost","Feature Engineering","Classification","Model Evaluation","Decision Threshold Optimization","pytest","GitHub Actions"],
+      methods: ["Supervised Learning","Logistic Regression","Decision Support","Git","Random Forest"],
       implemented: [
         "Built 23 features and separated customers and time periods across splits",
         "Compared five models and selected a 3.23% probability threshold using validation F1"
@@ -380,13 +295,6 @@ window.SITE = {
       ],
       businessProblem: "Which subscribers should a retention team investigate before offering discounts?",
       dataset: "50,000 simulated Singapore subscribers from January 2024 to December 2025.",
-      techStack: [
-        "Python",
-        "SQL",
-        "scikit-learn",
-        "Streamlit",
-        "XGBoost"
-      ],
       modelSelection: "Logistic regression led on validation average precision.",
       baseline: "The held-out cohort had 167 departures among 6,932 subscribers (2.41%).",
       evaluation: [
@@ -435,12 +343,8 @@ window.SITE = {
       version: "",
       summary: "Estimates transit time and ranks shipments by late-delivery risk so dispatchers can prioritize limited review slots.",
       showWorkflow: false,
-      tools: [
-        "Python",
-        "scikit-learn",
-        "FastAPI",
-        "Streamlit"
-      ],
+      tools: ["Python","SQL","scikit-learn","FastAPI","Streamlit","SQLite","pandas","NumPy","Ridge Regression","Logistic Regression","Classification","Model Evaluation","Data Drift Detection","pytest","GitHub Actions"],
+      methods: ["Supervised Learning","Decision Support","Git","Random Forest"],
       implemented: [
         "Estimated transit hours with Ridge regression",
         "Scored late deliveries with logistic regression",
@@ -451,12 +355,6 @@ window.SITE = {
       ],
       businessProblem: "Which shipments are likely to miss a delivery promise, and how accurate is the estimated arrival time?",
       dataset: "100,000 synthetic domestic shipments across six Southeast Asian countries. The November and December 2025 test set contains 16,628 dispatches.",
-      techStack: [
-        "Python",
-        "scikit-learn",
-        "FastAPI",
-        "Streamlit"
-      ],
       modelSelection: "Separate models estimate duration and the probability of missing a promise.",
       baseline: "Historical route averages had a mean absolute error of 10.609 hours.",
       evaluation: [
@@ -506,11 +404,8 @@ window.SITE = {
   summary: "An end-to-end financial analytics application featuring payment KPIs, SQL analysis, statistical testing, simulated A/B experiments, and a prototype fraud detection workflow using synthetic data.",
   showWorkflow: true,
 
-  tools: [
-    "Python", "SQL", "Pandas", "NumPy",
-    "Statistics", "Streamlit", "Plotly",
-    "Machine Learning", "SHAP"
-  ],
+  tools: ["Python","SQL","Statistical Analysis","Streamlit","SHAP","pandas","NumPy","SQLite","SciPy","statsmodels","Plotly","A/B Testing","Logistic Regression","Data Cleaning","Business KPI Analysis","unittest"],
+  methods: ["Exploratory Data Analysis","Classification","Model Explainability","Supervised Learning","Model Evaluation","Git","Matplotlib","Seaborn","Hypothesis Testing"],
 
   domains: "Banking · payments · financial analytics · fraud risk",
   relevantTo: "Payment platforms, fintech companies and banking analytics teams",
@@ -584,11 +479,6 @@ window.SITE = {
     { label: "GitHub and cloud deployment" }
   ],
 
-  techStack: [
-    "Python", "SQLite", "SQL", "Pandas",
-    "NumPy", "SciPy", "Statsmodels",
-    "Plotly", "Streamlit", "SHAP"
-  ],
 
   modelSelection: "Implemented a prototype fraud modeling and evaluation workflow. Model selection is exploratory and based on synthetic data; no production model effectiveness is claimed.",
 
@@ -656,25 +546,8 @@ window.SITE = {
       version: "",
       summary: "What happens when 1,430 cardholders qualify for 1,000 reviews? Compare calibrated default risk, review capacity and simulated losses across three lending scenarios.",
       showWorkflow: false,
-      tools: [
-        "Python",
-        "SQL",
-        "scikit-learn",
-        "Credit Risk Modeling",
-        "SHAP",
-        "Streamlit",
-        "FastAPI",
-        "Tableau",
-        "Classification",
-        "Model Evaluation",
-        "Probability Calibration",
-        "Risk Segmentation",
-        "Expected Credit Loss",
-        "Scenario Analysis",
-        "Sensitivity Analysis",
-        "pytest",
-        "GitHub Actions"
-      ],
+      tools: ["Python","SQL","scikit-learn","Credit Risk Modeling","SHAP","Streamlit","FastAPI","Tableau","Classification","Model Evaluation","Probability Calibration","Risk Segmentation","Expected Credit Loss","Scenario Analysis","Sensitivity Analysis","pytest","GitHub Actions"],
+      methods: ["pandas","NumPy","SQLite","Exploratory Data Analysis","Feature Engineering","Supervised Learning","Model Explainability","Decision Support","Logistic Regression","Reproducible ML Pipelines","Git","Random Forest"],
       implemented: [
         "Compared five classification models and calibrated probabilities on a separate cohort",
         "Explained tree scores with SHAP before sigmoid calibration",
@@ -687,25 +560,6 @@ window.SITE = {
       ],
       businessProblem: "How many cases exceed review capacity, and how does changing the approval threshold affect risk?",
       dataset: "UCI Default of Credit Card Clients, Taiwan, 2005. Of 30,000 clients, 6,636 defaulted.",
-      techStack: [
-        "Python",
-        "SQL",
-        "scikit-learn",
-        "Credit Risk Modeling",
-        "SHAP",
-        "Streamlit",
-        "FastAPI",
-        "Tableau",
-        "Classification",
-        "Model Evaluation",
-        "Probability Calibration",
-        "Risk Segmentation",
-        "Expected Credit Loss",
-        "Scenario Analysis",
-        "Sensitivity Analysis",
-        "pytest",
-        "GitHub Actions"
-      ],
       modelSelection: "Compared a constant baseline, logistic regression, an additive scorecard, random forest and histogram gradient boosting. Boosting had the lowest validation Brier loss. The split reserved 17,969 for fitting, 2,995 for calibration, 3,012 for selection and 6,024 for testing.",
       baseline: "The dummy classifier scored 0.5000 ROC AUC and 0.1780 Brier loss.",
       evaluation: [
@@ -767,12 +621,8 @@ window.SITE = {
       version: "",
       summary: "Ranks suspicious payments for a 200-case review queue and shows how many labeled frauds fall outside it.",
       showWorkflow: false,
-      tools: [
-        "Python",
-        "NumPy",
-        "SQLite",
-        "Streamlit"
-      ],
+      tools: ["Python","SQL","scikit-learn","Fraud Detection","Streamlit","NumPy","pandas","Plotly","SQLite","Imbalanced Classification","Probability Calibration","Isolation Forest","Model Evaluation","Hyperparameter Tuning","pytest","GitHub Actions"],
+      methods: ["Classification","Feature Engineering","Supervised Learning","Logistic Regression","Decision Support","Git","Random Forest"],
       implemented: [
         "Separated fitting, calibration, validation and testing",
         "Compared fraud rankings and simulated review, escalation and overflow decisions"
@@ -782,12 +632,6 @@ window.SITE = {
       ],
       businessProblem: "How much fraud can a team identify with a fixed review budget?",
       dataset: "100,000 synthetic payments across 120 days, including 2,410 labeled frauds. The final 20% formed the holdout.",
-      techStack: [
-        "Python",
-        "NumPy",
-        "SQLite",
-        "Streamlit"
-      ],
       modelSelection: "Compared models on validation average precision, using precision at 200 to break ties.",
       baseline: "Holdout fraud prevalence was 2.335%. Isolation Forest achieved 0.06014 average precision.",
       evaluation: [
@@ -835,12 +679,8 @@ window.SITE = {
       version: "",
       summary: "Flags campaigns for investigation and compares three ways to allocate a hypothetical SGD 100,000 monthly budget.",
       showWorkflow: false,
-      tools: [
-        "Python",
-        "SQL",
-        "SciPy",
-        "Streamlit"
-      ],
+      tools: ["Python","SQL","SciPy","Budget Optimization","Streamlit","pandas","NumPy","SQLite","Plotly","Business KPI Analysis","Scenario Analysis","pytest","GitHub Actions"],
+      methods: ["Decision Support","Git"],
       implemented: [
         "Linked ten SQL analyses to campaign performance reports",
         "Applied review rules to identify 46 campaigns",
@@ -851,12 +691,6 @@ window.SITE = {
       ],
       businessProblem: "How should a marketing team distribute spend when additional investment yields progressively fewer orders?",
       dataset: "Simulated 2025 ledger covering 75 campaigns, five channels and 69,229 orders.",
-      techStack: [
-        "Python",
-        "SQL",
-        "SciPy",
-        "Streamlit"
-      ],
       modelSelection: "SciPy optimizes illustrative response curves at a 40% pre-marketing margin.",
       baseline: "At the same budget, historical shares modeled SGD 104,671 in contribution after spend and equal shares modeled SGD 102,777.",
       evaluation: [
@@ -904,7 +738,7 @@ window.SITE = {
       version: "",
       summary: "A document-grounded assistant that answers business questions with source citations and measures its own answer quality.",
       showWorkflow: true,
-      tools: ["Python", "FastAPI", "Ollama", "Hugging Face", "FAISS / Chroma", "Embeddings", "LLMs", "Streamlit"],
+      tools: [],
       domains: "Enterprise knowledge · generative AI",
       relevantTo: "Microsoft, SAP, Accenture, enterprise technology companies",
       implemented: [],
@@ -917,7 +751,6 @@ window.SITE = {
       dataset: "Public or self-written documents only. No confidential company data.",
       cleaning: "", eda: "", featureEngineering: "",
       architecture: [{ label: "Documents" }, { label: "Processing & chunking" }, { label: "Embeddings" }, { label: "Vector store (FAISS / Chroma)" }, { label: "Retriever + LLM (Ollama / Hugging Face)" }, { label: "Agent workflow & citations" }, { label: "Streamlit UI & evaluation" }],
-      techStack: ["Python", "FastAPI", "Ollama", "Hugging Face", "FAISS or Chroma", "Embeddings", "LLMs", "Streamlit"],
       modelSelection: "", baseline: "", evaluation: [], results: "", businessImpact: "", limitations: [], futureImprovements: [],
       workflow: {}, image: "", links: { github: "", live: "", docs: "" }
     }
@@ -1085,3 +918,39 @@ window.SITE = {
   journal: [
   ]
 };
+
+// Project cards and detail pages share an ordered stack. Additional methods
+// supply skill evidence without overcrowding the technology badges.
+(function (site) {
+  var categories = {
+    "Programming & data": ["Python","SQL","pandas","NumPy","SQLite","SQLAlchemy","Data Cleaning","Feature Engineering"],
+    "Business analytics": ["Exploratory Data Analysis","Business KPI Analysis","Decision Support","Scenario Analysis","Sensitivity Analysis","RFM Segmentation","Budget Optimization","Technical Indicators"],
+    "Statistics & modeling": ["Statistical Analysis","Hypothesis Testing","A/B Testing","SciPy","statsmodels","Supervised Learning","Classification","Logistic Regression","Ridge Regression","Random Forest","scikit-learn","XGBoost"],
+    "Model evaluation & interpretation": ["Model Evaluation","Imbalanced Classification","Probability Calibration","Model Explainability","SHAP","Decision Threshold Optimization","Hyperparameter Tuning","Data Drift Detection"],
+    "Risk & customer analytics": ["Credit Risk Modeling","Risk Segmentation","Expected Credit Loss","Fraud Detection","Isolation Forest","Churn Modeling"],
+    "Dashboards & integrations": ["Tableau","Plotly","Matplotlib","Seaborn","Streamlit","FastAPI","Flask","Requests","Telegram Bot API","CallMeBot","yfinance"],
+    "Engineering & testing": ["Git","GitHub Actions","pytest","unittest","Reproducible ML Pipelines"]
+  };
+  var evidence = Object.create(null);
+  site.projects.forEach(function (project) {
+    project.techStack = project.tools;
+    if (project.status !== 'completed') return;
+    project.tools.concat(project.methods || []).forEach(function (name) {
+      if (!evidence[name]) evidence[name] = [];
+      if (evidence[name].indexOf(project) < 0) evidence[name].push(project);
+    });
+  });
+  site.skills = Object.keys(categories).map(function (category) {
+    var items = categories[category].filter(function (name) {
+      return evidence[name];
+    }).map(function (name) {
+      return {
+        name: name,
+        status: 'project',
+        projects: evidence[name].map(function (p) { return p.id; }),
+        evidence: evidence[name].map(function (p) { return p.title; }).join(', ')
+      };
+    });
+    return { category: category, items: items };
+  });
+})(window.SITE);
