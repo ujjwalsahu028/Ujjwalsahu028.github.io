@@ -51,6 +51,7 @@ window.SITE = {
       linkedin: "https://www.linkedin.com/in/ujjwal-sahu-14a938363/",
       email:    "",        // e.g. "yourname@gmail.com"  (shown publicly on the site!)
       resume:   "https://ujjwalsahu028.github.io/assets/resume/resume.pdf",
+      resumeDocx: "https://ujjwalsahu028.github.io/assets/resume/resume.docx",
       youtube:  "",        // your channel URL
       tableau:  ""         // your Tableau Public profile URL
     }

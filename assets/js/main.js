@@ -339,7 +339,12 @@
   /* ================= RESUME + CONTACT ================= */
   (function resume() {
     var a = U.ext(L.resume, 'Download Resume (PDF)', 'btn primary');
-    if (a) { a.setAttribute('download', ''); $('resumeBox').appendChild(h('div', { class: 'btns', style: 'margin-top:0' }, a)); }
+    var word = U.ext(L.resumeDocx, 'Download Resume (DOCX)', 'btn');
+    var downloads = [a, word].filter(Boolean);
+    downloads.forEach(function (link) { link.setAttribute('download', ''); });
+    if (downloads.length) {
+      $('resumeBox').appendChild(h('div', { class: 'btns', style: 'margin-top:0' }, downloads));
+    }
     else $('resumeBox').appendChild(emptyBox('My resume will be available here soon. In the meantime, my LinkedIn profile has the latest summary.'));
   })();
 
