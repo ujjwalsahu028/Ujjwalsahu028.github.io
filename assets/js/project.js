@@ -60,6 +60,8 @@
     var a = U.ext(lk[x[0]], x[1] + ' ↗', 'btn' + (i === 0 ? ' primary' : ''));
     btns.appendChild(a || h('span', { class: 'btn off', 'aria-disabled': 'true', title: 'Not available yet', text: x[1] + ': not available yet' }));
   });
+  var interview = U.ext(lk.interview, 'Interview preparation \u2197', 'btn');
+  if (interview) btns.appendChild(interview);
   page.appendChild(btns);
 
   /* ---------- honesty notice ---------- */

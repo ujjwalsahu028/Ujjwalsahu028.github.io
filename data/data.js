@@ -651,52 +651,79 @@ window.SITE = {
       id: "creditiq",
       number: "07",
       title: "CreditIQ",
-      category: "Credit risk and explainability",
+      category: "Credit risk and decision intelligence",
       status: "completed",
       version: "",
-      summary: "Estimates next-month default risk, explains individual scores and lets analysts explore how review capacity changes lending decisions.",
+      summary: "What happens when 1,430 cardholders qualify for 1,000 reviews? Compare calibrated default risk, review capacity and simulated losses across three lending scenarios.",
       showWorkflow: false,
       tools: [
         "Python",
+        "SQL",
         "scikit-learn",
+        "Credit Risk Modeling",
         "SHAP",
         "Streamlit",
         "FastAPI",
-        "Tableau"
+        "Tableau",
+        "Classification",
+        "Model Evaluation",
+        "Probability Calibration",
+        "Risk Segmentation",
+        "Expected Credit Loss",
+        "Scenario Analysis",
+        "Sensitivity Analysis",
+        "pytest",
+        "GitHub Actions"
       ],
       implemented: [
-        "Derived eight predictors excluding identifiers, demographics and the target",
-        "Explained tree margins with SHAP before sigmoid calibration",
-        "Built a policy simulator and a synthetic profile lab"
+        "Compared five classification models and calibrated probabilities on a separate cohort",
+        "Explained tree scores with SHAP before sigmoid calibration",
+        "Built a credit policy simulator with conservative, balanced and growth scenarios",
+        "Added expected credit loss sensitivity analysis with configurable exposure at default (EAD) and loss given default (LGD)",
+        "Verified the scorer, API, dashboard and policy calculations with 15 passing automated tests"
       ],
       proposed: [
         "Evaluate calibration on newer independent cohorts."
       ],
-      businessProblem: "How accurately can repayment history predict default, and which factors drive a score?",
+      businessProblem: "How many cases exceed review capacity, and how does changing the approval threshold affect risk?",
       dataset: "UCI Default of Credit Card Clients, Taiwan, 2005. Of 30,000 clients, 6,636 defaulted.",
       techStack: [
         "Python",
+        "SQL",
         "scikit-learn",
+        "Credit Risk Modeling",
         "SHAP",
         "Streamlit",
         "FastAPI",
-        "Tableau"
+        "Tableau",
+        "Classification",
+        "Model Evaluation",
+        "Probability Calibration",
+        "Risk Segmentation",
+        "Expected Credit Loss",
+        "Scenario Analysis",
+        "Sensitivity Analysis",
+        "pytest",
+        "GitHub Actions"
       ],
-      modelSelection: "Histogram gradient boosting achieved the lowest validation Brier loss.",
+      modelSelection: "Compared a constant baseline, logistic regression, an additive scorecard, random forest and histogram gradient boosting. Boosting had the lowest validation Brier loss. The split reserved 17,969 for fitting, 2,995 for calibration, 3,012 for selection and 6,024 for testing.",
       baseline: "The dummy classifier scored 0.5000 ROC AUC and 0.1780 Brier loss.",
       evaluation: [
-        "Test ROC AUC 0.7795 and average precision 0.5636",
-        "Brier loss 0.1389"
+        "6,024 held-out observations including 1,395 defaults",
+        "ROC-AUC 0.779453 | Average precision 0.563594 | Brier score 0.138894",
+        "At a 50% cutoff, precision was 69.04%, recall was 35.48% and F1-score was 0.468750."
       ],
-      results: "At a 50% probability threshold, precision was 69.04% and recall was 35.48%. Random forest achieved slightly higher average precision at 0.5657.",
+      results: "The simulated balanced policy approves 3,877 clients, reviews 1,000 and declines 1,147, including 430 overflow cases. With assumed EAD of NT$10,000 per approval and 45% LGD, expected credit loss totals NT$2,038,273.",
       limitations: [
-        "One historical cohort cannot establish present-day accuracy, fairness or suitability for underwriting."
+        "Financial scenarios are simulated. EAD and LGD are assumptions. No realized savings or profit are claimed.",
+        "One historical Taiwan cohort from 2005 cannot establish real-world lending performance, fairness or suitability for automated decisions."
       ],
       image: "",
       links: {
         "github": "https://github.com/ujjwalsahu028/CreditIQ",
         "live": "https://creditiq-eutkrayuazimzbsbdrwuam.streamlit.app/",
-        "docs": "https://github.com/ujjwalsahu028/CreditIQ/blob/main/README.md"
+        "docs": "https://github.com/ujjwalsahu028/CreditIQ/blob/main/README.md",
+        "interview": "https://github.com/ujjwalsahu028/CreditIQ/blob/main/docs/INTERVIEW_PREPARATION.md"
       },
       stakeholders: [
         "Credit risk analysts"
@@ -712,11 +739,22 @@ window.SITE = {
           "label": "Policy simulator"
         }
       ],
-      businessImpact: "Shows how a threshold affects the balance between missed defaults and manual reviews.",
+      businessImpact: "Moving the approval cutoff from 20% to 30% adds 791 approvals and raises simulated expected loss by about NT$861,714 under the same assumptions.",
       futureImprovements: [
         "Evaluate calibration on newer independent cohorts."
       ],
-      executiveSummary: "The dashboard compares predicted and observed risk across 6,024 test clients, including 1,395 defaults."
+      executiveSummary: "CreditIQ estimates next-month default risk for existing cardholders. The simulator shows how approval cutoffs and review capacity affect workload and expected losses.",
+      objectives: [
+        "Compare five classifiers using a separate validation cohort",
+        "Explore approval volume, historical errors and simulated loss together"
+      ],
+      successMetrics: [
+        "ROC-AUC, average precision and Brier score",
+        "Approved default rate, review overflow and simulated expected credit loss"
+      ],
+      cleaning: "Checked the UCI archive, fields, labels and unique IDs. Kept identical predictor profiles in the same partition.",
+      eda: "Reconciled 12 SQL summaries against pandas and compared predicted and observed default rates by risk band.",
+      featureEngineering: "Derived eight features from credit limits, balances, payments and repayment histories. Excluded IDs, demographics and the target."
     },
 
     /* ---------- Project 08 ---------- */
