@@ -227,7 +227,16 @@
       grid.textContent = '';
       var list = D.projects.filter(function (p) { return current === 'all' || p.status === current; });
       if (!list.length) { grid.appendChild(emptyBox('No projects with this status yet.')); return; }
-      list.forEach(function (p) { var c = card(p); grid.appendChild(c); requestAnimationFrame(function () { c.classList.add('show'); }); });
+      var previousGroup;
+      list.forEach(function (p) {
+        if (p.group !== previousGroup) {
+          grid.appendChild(h('h3', { class: 'project-group', text: p.group }));
+          previousGroup = p.group;
+        }
+        var c = card(p);
+        grid.appendChild(c);
+        requestAnimationFrame(function () { c.classList.add('show'); });
+      });
     }
     [['all', 'All'], ['completed', 'Completed'], ['in-development', 'In development'], ['planned', 'Planned']].forEach(function (f) {
       var b = h('button', { class: 'f' + (f[0] === 'all' ? ' on' : ''), type: 'button', 'aria-pressed': f[0] === 'all' ? 'true' : 'false' }, f[1]);

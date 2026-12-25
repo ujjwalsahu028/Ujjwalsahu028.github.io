@@ -112,6 +112,293 @@ window.SITE = {
   workflowStages: ["Problem Definition", "Data Collection", "Data Cleaning", "Analysis", "Statistics", "Modeling", "Evaluation", "Business Decision", "Deployment", "Monitoring"],
 
   projects: [
+    {
+      "id": "grabsupply-ai",
+      "number": "",
+      "title": "GrabSupply AI",
+      "category": "Marketplace Supply, Demand Forecasting & Decision Intelligence",
+      "status": "completed",
+      "version": "",
+      "summary": "Forecast hourly pickups, then test where to move willing drivers. Boosting cut historical MAE by 17.5%. Simulated plans reveal a trade-off between coverage and empty travel.",
+      "showWorkflow": true,
+      "tools": [
+        "Python",
+        "SQL",
+        "Spark",
+        "OR-Tools",
+        "Streamlit",
+        "DuckDB",
+        "PyTorch",
+        "scikit-learn",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions",
+        "pytest"
+      ],
+      "methods": [
+        "Time-series forecasting",
+        "Gradient boosting",
+        "Temporal validation",
+        "Probability Calibration",
+        "CP-SAT",
+        "Paired simulation",
+        "Data Drift Detection",
+        "Scenario Analysis",
+        "Decision Support",
+        "Model Evaluation",
+        "Feature Engineering"
+      ],
+      "domains": "Mobility and marketplace analytics",
+      "relevantTo": "",
+      "implemented": [
+        "Validated 2024 NYC green taxi records and compared hourly aggregates across SQL and Spark.",
+        "Benchmarked seasonal, neural and boosted forecasts.",
+        "Compared driver repositioning, activation offers and sequential policies in separate synthetic studies.",
+        "Built a versioned FastAPI service, drift checks and a public Streamlit replay with six deterministic questions and downloadable evidence."
+      ],
+      "proposed": [
+        "Prospective shadow forecasts",
+        "Consent-based randomized incentive experiments"
+      ],
+      "executiveSummary": "Start with the live demo. Set the movement budget to zero and compare the illustrative plan with the archived routing policies. Each comparison uses its own evaluation window.",
+      "businessProblem": "A pickup shortage in one zone can turn into excess empty travel elsewhere. How should operations balance coverage, cost and driver choice?",
+      "stakeholders": [
+        "Marketplace operations",
+        "Product analysts",
+        "Drivers and passengers"
+      ],
+      "objectives": [
+        "Reduce pickup forecast error",
+        "Compare constrained coverage against a shortage heuristic",
+        "Audit unequal access to incentive offers"
+      ],
+      "successMetrics": [
+        "MAE per zone-hour",
+        "Simulated rides and empty kilometers",
+        "Offer-rate gaps among eligible volunteers"
+      ],
+      "dataset": "NYC TLC Green Taxi Trip Records, 2024, four zones. Completed trips omit unmet demand. Driver availability, routes, costs and offer response are synthetic.",
+      "cleaning": "Checked monthly file hashes, dates, pickup zones and aggregation parity.",
+      "eda": "Compared hourly pickup volumes across zones.",
+      "featureEngineering": "Used historical lags, rolling counts and calendar features available at issue time.",
+      "architecture": [
+        {
+          "label": "NYC TLC"
+        },
+        {
+          "label": "DuckDB and Spark"
+        },
+        {
+          "label": "Hourly forecasts"
+        },
+        {
+          "label": "Synthetic supply"
+        },
+        {
+          "label": "CP-SAT planning"
+        },
+        {
+          "label": "Read-only Streamlit replay"
+        }
+      ],
+      "modelSelection": "Boosting led validation. OR-Tools enforces consent, budget and travel constraints. Sequential reward averaged 94.77 for OR-Tools and 93.81 for Q-learning.",
+      "baseline": "Four-week seasonal pickup mean, shortage-based routing and no-intervention incentive scenarios.",
+      "evaluation": [
+        "Expanding validation in July, September and October. November calibration and December historical evaluation.",
+        "2,976 serving predictions matched within 1e-9. The release passed 54 tests, research CI and container checks.",
+        "Reproduce with Python 3.12 and the repository setup guide. The dashboard uses frozen evidence."
+      ],
+      "results": "Historical MAE fell from 3.16 to 2.61 pickups per zone-hour. In simulated routing, OR-Tools saved 20.4 empty km and served 13 fewer rides than the shortage rule. In a separate simulation, adding offers to repositioning yielded 27.8 extra rides for 114.9 synthetic CU.",
+      "businessImpact": "Use the shortage rule as a coverage benchmark. Investigate the simulated 21.95 percentage-point offer gap between driver history groups before considering a pilot.",
+      "limitations": [
+        "Independent research without Grab affiliation. No real dispatch or payments.",
+        "NYC results cannot establish performance in Singapore. Simulated responses cannot establish causal impact."
+      ],
+      "futureImprovements": [
+        "Validate on new periods and independently observed outcomes."
+      ],
+      "workflow": {
+        "Problem Definition": "done",
+        "Data Collection": "done",
+        "Data Cleaning": "done",
+        "Analysis": "done",
+        "Statistics": "done",
+        "Modeling": "done",
+        "Evaluation": "done",
+        "Business Decision": "done",
+        "Deployment": "done",
+        "Monitoring": "progress"
+      },
+      "image": "assets/img/grabsupply.png",
+      "links": {
+        "github": "https://github.com/ujjwalsahu028/GrabSupply-AI-Portfolio",
+        "live": "https://grabsupply-ai-portfolio-anktvz98dfxtr3asf536pd.streamlit.app/",
+        "docs": "https://github.com/ujjwalsahu028/GrabSupply-AI-Portfolio/blob/main/notebooks/10_executive_case_study.ipynb"
+      }
+    },
+    {
+      "id": "energyquant-ai",
+      "number": "",
+      "title": "EnergyQuant AI",
+      "category": "Electricity Demand Forecasting & Energy Market Research",
+      "status": "in-development",
+      "version": "",
+      "summary": "Historical forecasting and the Phase 7A market-data foundation are complete. Operational scheduler remediation remains open.",
+      "showWorkflow": true,
+      "tools": [
+        "Python",
+        "HistGradientBoosting"
+      ],
+      "methods": [
+        "Time-series forecasting"
+      ],
+      "domains": "",
+      "relevantTo": "",
+      "implemented": [
+        "Compared historical demand forecasts with D28.",
+        "Reconciled 35,088 half-hour price intervals across 731 days."
+      ],
+      "proposed": [
+        "Repair and validate scheduling reliability",
+        "Verify price availability at decision time"
+      ],
+      "executiveSummary": "",
+      "businessProblem": "Can a nonlinear model improve historical demand estimates without assuming market prices were available at forecast time?",
+      "stakeholders": [
+        "Energy analysts",
+        "Forecasting teams"
+      ],
+      "objectives": [],
+      "successMetrics": [],
+      "dataset": "Historical electricity demand and system prices. Price publication timestamps were unavailable.",
+      "cleaning": "",
+      "eda": "",
+      "featureEngineering": "",
+      "architecture": [],
+      "modelSelection": "",
+      "baseline": "D28 historical demand forecast",
+      "evaluation": [
+        "2025 historical MAE in MW",
+        "Phase 7A report recorded 88 passing tests."
+      ],
+      "results": "Historical MAE fell from 2,806.78 MW with D28 to 1,784.10 MW with histogram gradient boosting, a 36.44% reduction.",
+      "businessImpact": "",
+      "limitations": [
+        "Prospective accuracy and autonomous scheduler reliability remain unverified.",
+        "No trading profitability or production readiness claim."
+      ],
+      "futureImprovements": [],
+      "workflow": {
+        "Problem Definition": "done",
+        "Data Collection": "done",
+        "Data Cleaning": "done",
+        "Analysis": "done",
+        "Statistics": "done",
+        "Modeling": "done",
+        "Evaluation": "done",
+        "Business Decision": "done",
+        "Deployment": "progress",
+        "Monitoring": "todo"
+      },
+      "image": "",
+      "links": {
+        "github": "",
+        "live": "",
+        "docs": ""
+      }
+    },
+    {
+      "id": "grabrec-ai",
+      "number": "",
+      "title": "GrabRec AI",
+      "category": "Personalized Recommendation & Product Ranking",
+      "status": "planned",
+      "version": "",
+      "summary": "Planned study of personalized recommendations, cold starts, offline ranking quality and experiment design.",
+      "showWorkflow": false,
+      "tools": [],
+      "methods": [],
+      "domains": "",
+      "relevantTo": "",
+      "implemented": [],
+      "proposed": [
+        "Validate interactions and split without future leakage.",
+        "Compare popularity and collaborative filtering with candidate generation and learning to rank.",
+        "Measure Precision@K, Recall@K and NDCG@K for new and returning users.",
+        "Study offline-to-online limitations through simulated A/B experiments.",
+        "Build an interactive dashboard, reproducible notebooks and automated tests."
+      ],
+      "executiveSummary": "",
+      "businessProblem": "",
+      "stakeholders": [],
+      "objectives": [],
+      "successMetrics": [],
+      "dataset": "Proposed public or synthetic user-item interactions.",
+      "cleaning": "",
+      "eda": "",
+      "featureEngineering": "",
+      "architecture": [],
+      "modelSelection": "",
+      "baseline": "",
+      "evaluation": [],
+      "results": "",
+      "businessImpact": "",
+      "limitations": [],
+      "futureImprovements": [],
+      "workflow": {},
+      "image": "",
+      "links": {
+        "github": "",
+        "live": "",
+        "docs": ""
+      }
+    },
+    {
+      "id": "grabflow-ai",
+      "number": "",
+      "title": "GrabFlow AI",
+      "category": "Mobility ETA, Geospatial & Marketplace Analytics",
+      "status": "planned",
+      "version": "",
+      "summary": "Planned research on trip duration, ETA accuracy, mobility patterns and operational decisions.",
+      "showWorkflow": false,
+      "tools": [],
+      "methods": [],
+      "domains": "",
+      "relevantTo": "",
+      "implemented": [],
+      "proposed": [
+        "Build a trip pipeline and explore geospatial demand patterns.",
+        "Compare travel-time baselines with gradient boosting.",
+        "Evaluate MAE, RMSE and tail errors across periods and regions.",
+        "Investigate regional disparities, operational KPIs and experiment design.",
+        "Build an interactive dashboard, automated tests and reproducible research."
+      ],
+      "executiveSummary": "",
+      "businessProblem": "",
+      "stakeholders": [],
+      "objectives": [],
+      "successMetrics": [],
+      "dataset": "Proposed licensed public or synthetic trip and location data.",
+      "cleaning": "",
+      "eda": "",
+      "featureEngineering": "",
+      "architecture": [],
+      "modelSelection": "",
+      "baseline": "",
+      "evaluation": [],
+      "results": "",
+      "businessImpact": "",
+      "limitations": [],
+      "futureImprovements": [],
+      "workflow": {},
+      "image": "",
+      "links": {
+        "github": "",
+        "live": "",
+        "docs": ""
+      }
+    },
 
     /* ---------- RetailMind AI ---------- */
     {
@@ -423,7 +710,7 @@ window.SITE = {
     "Added fraud model evaluation and explainability components",
     "Created business reports and documented analytical findings",
     "Published source code, tests and documentation on GitHub",
-    "Deployed a Streamlit Community Cloud demonstration"
+    "Built a local Streamlit demo. A previously reported cloud deployment has no verified public link."
   ],
 
   proposed: [
@@ -477,7 +764,7 @@ window.SITE = {
     { label: "Simulated A/B testing" },
     { label: "Fraud modeling and evaluation" },
     { label: "Streamlit dashboard" },
-    { label: "GitHub and cloud deployment" }
+    { label: "GitHub and local Streamlit demo" }
   ],
 
 
@@ -523,7 +810,7 @@ window.SITE = {
     "Modeling": "done",
     "Evaluation": "done",
     "Business Decision": "done",
-    "Deployment": "done",
+    "Deployment": "todo",
     "Monitoring": "todo"
   },
 
@@ -923,7 +1210,22 @@ window.SITE = {
 // Project cards and detail pages share an ordered stack. Additional methods
 // supply skill evidence without overcrowding the technology badges.
 (function (site) {
+  // Group once so filters, detail pagination and project numbers agree.
+  var featured = ['grabsupply-ai', 'creditiq', 'retailmind-ai'];
+  function rank(p) {
+    var i = featured.indexOf(p.id);
+    if (i >= 0) return i;
+    return {completed: 3, 'in-development': 4, planned: 5}[p.status];
+  }
+  site.projects.sort(function (a, b) { return rank(a) - rank(b); });
+  site.projects.forEach(function (p, i) {
+    p.number = String(i + 1).padStart(2, '0');
+    p.group = rank(p) < 3 ? 'Featured projects' : ['More completed projects', 'Research in progress', 'Upcoming projects'][rank(p) - 3];
+  });
   var categories = {
+    "Forecasting & time series": ["Time-series forecasting","Temporal validation","Gradient boosting"],
+    "Marketplace optimization": ["OR-Tools","CP-SAT","Paired simulation"],
+    "ML engineering & MLOps": ["PyTorch","Docker","Spark","DuckDB"],
     "Programming & data": ["Python","SQL","pandas","NumPy","SQLite","SQLAlchemy","Data Cleaning","Feature Engineering"],
     "Business analytics": ["Exploratory Data Analysis","Business KPI Analysis","Decision Support","Scenario Analysis","Sensitivity Analysis","RFM Segmentation","Budget Optimization","Technical Indicators"],
     "Statistics & modeling": ["Statistical Analysis","Hypothesis Testing","A/B Testing","SciPy","statsmodels","Supervised Learning","Classification","Logistic Regression","Ridge Regression","Random Forest","scikit-learn","XGBoost"],
@@ -934,6 +1236,8 @@ window.SITE = {
   };
   var evidence = Object.create(null);
   site.projects.forEach(function (project) {
+    project.workflow = project.workflow || {};
+    project.methods = project.methods || [];
     project.techStack = project.tools;
     if (project.status !== 'completed') return;
     project.tools.concat(project.methods || []).forEach(function (name) {

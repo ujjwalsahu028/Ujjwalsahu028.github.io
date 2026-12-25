@@ -56,7 +56,7 @@
 
   /* ---------- link buttons: enabled only when the destination exists ---------- */
   var lk = p.links || {}, btns = h('div', { class: 'btns' });
-  [['github', 'GitHub repository'], ['live', 'Live demonstration'], ['docs', 'Project documentation']].forEach(function (x, i) {
+  [['github', 'GitHub repository'], ['live', 'Live demonstration'], ['docs', p.id === 'grabsupply-ai' ? 'Executive case study' : 'Project documentation']].forEach(function (x, i) {
     var a = U.ext(lk[x[0]], x[1] + ' ↗', 'btn' + (i === 0 ? ' primary' : ''));
     btns.appendChild(a || h('span', { class: 'btn off', 'aria-disabled': 'true', title: 'Not available yet', text: x[1] + ': not available yet' }));
   });
@@ -69,7 +69,7 @@
   page.appendChild(h('div', { class: 'notice' + (done ? ' ok' : '') }, done
     ? [h('strong', { text: 'Completed learning project. ' }), 'Results and limitations below describe only what has actually been built.']
     : [h('strong', { text: (LABEL[p.status] || p.status) + '. ' }),
-       p.implemented.length ? 'Only the items under "Implemented today" exist right now. Everything else on this page is the project plan, not a finished result.'
+       p.id === 'energyquant-ai' ? 'Historical results are complete. Operational scheduling remains under review.' : p.implemented.length ? 'Only the items under "Implemented today" exist right now. Everything else on this page is the project plan, not a finished result.'
                             : 'Nothing is implemented yet. Everything on this page is the project plan, not a finished result.']));
 
   /* ---------- workflow ---------- */

@@ -283,3 +283,6 @@ footer p+p{margin-top:6px}
   .reveal{opacity:1;transform:none}
 }
 @media print{nav,#bg,#glow,.progress,.menu-btn{display:none}body{background:#fff;color:#000}.reveal{opacity:1;transform:none}}
+
+.project-group{grid-column:1/-1;margin:1rem 0 0;font-size:1.12rem;letter-spacing:-.02em}
+.pcard:focus-visible{outline:3px solid currentColor;outline-offset:4px}
